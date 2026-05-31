@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>لا ريفا — مطعم راقي</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <!-- <link rel="stylesheet" href="css/style.css"/> -->
+   <style>
+    /* ===== CSS VARIABLES ===== */
+:root {
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --gold-dark: #9a7530;
+  --dark: #0d0d0d;
+  --dark-2: #141414;
+  --dark-3: #1e1e1e;
+  --text-light: #f5f0e8;
+  --text-muted: #888;
+  --section-bg: #f9f5ef;
+}
+
+/* ===== BASE ===== */
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--section-bg);
+  color: #1a1a1a;
+  overflow-x: hidden;
+}
+
+/* ===== NAVBAR ===== */
+#mainNav {
+  background: transparent;
+  transition: background 0.4s, padding 0.4s, backdrop-filter 0.4s;
+  padding: 1.2rem 0;
+}
+#mainNav.scrolled {
+  background: rgba(10,10,10,0.95);
+  backdrop-filter: blur(12px);
+  padding: 0.6rem 0;
+  box-shadow: 0 2px 30px rgba(0,0,0,0.4);
+}
+.brand-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--gold) !important;
+  letter-spacing: 2px;
+  text-shadow: 0 0 20px rgba(201,168,76,0.3);
+}
+.nav-link {
+  color: rgba(255,255,255,0.85) !important;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+  padding: 0.5rem 0.75rem !important;
+}
+.nav-link:hover { color: var(--gold) !important; }
+.btn-reserve {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: #fff !important;
+  border: none;
+  border-radius: 30px;
+  padding: 0.5rem 1.4rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-reserve:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(201,168,76,0.4);
+}
+
+/* ===== HERO ===== */
+.hero-section {
+  min-height: 100vh;
+  background: url('https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=1600&q=85') center/cover no-repeat fixed;
+  position: relative;
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.75) 100%);
+}
+.hero-subtitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(4rem, 12vw, 9rem);
+  font-weight: 900;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 4px 40px rgba(0,0,0,0.5);
+  margin-bottom: 1rem;
+}
+.hero-desc {
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  color: rgba(255,255,255,0.85);
+  font-weight: 300;
+  line-height: 1.8;
+}
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: #fff;
+  border: none;
+  border-radius: 40px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-gold:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(201,168,76,0.45);
+  color: #fff;
+}
+.hero-scroll-hint {
+  font-size: 1.5rem;
+  color: var(--gold);
+  animation: bounce 1.8s infinite;
+}
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+/* ===== ANIMATIONS ===== */
+.animate-fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 0.9s forwards;
+}
+.delay-1 { animation-delay: 0.3s; }
+.delay-2 { animation-delay: 0.6s; }
+.delay-3 { animation-delay: 0.9s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== STATS BAR ===== */
+.stats-bar {
+  background: var(--dark);
+  border-bottom: 2px solid rgba(201,168,76,0.15);
+}
+.stat-item { color: #fff; }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--gold);
+}
+.stat-unit {
+  font-size: 1.5rem;
+  color: var(--gold);
+}
+.stat-item p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ===== SECTION COMMON ===== */
+.section-pad { padding: 90px 0; }
+.bg-dark-section { background: var(--dark-2); }
+.section-label {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  color: #1a1a1a;
+}
+.text-white .section-title,
+.section-title.text-white { color: #fff !important; }
+.section-body {
+  color: #555;
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+.text-muted-gold { color: rgba(201,168,76,0.7); }
+
+/* ===== ABOUT ===== */
+.about-img-wrap { position: relative; padding-bottom: 30px; padding-left: 30px; }
+.about-img-main {
+  height: 520px;
+  border-radius: 20px;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+.about-img-badge {
+  position: absolute;
+  bottom: 0; left: 0;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: #fff;
+  padding: 1rem 1.5rem;
+  border-radius: 16px;
+  display: flex; align-items: center; gap: 0.5rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 8px 25px rgba(201,168,76,0.35);
+}
+.about-img-badge i { font-size: 1.3rem; }
+.feature-card {
+  background: #fff;
+  border: 1px solid #ede8df;
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  display: flex; align-items: center; gap: 0.7rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #333;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.feature-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+.feature-card i { color: var(--gold); font-size: 1.2rem; }
+
+/* ===== MENU ===== */
+.menu-tab-btn {
+  background: transparent;
+  border: 1.5px solid rgba(201,168,76,0.3);
+  color: rgba(255,255,255,0.6);
+  padding: 0.5rem 1.4rem;
+  border-radius: 30px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: 'Cairo', sans-serif;
+  transition: all 0.25s;
+  cursor: pointer;
+}
+.menu-tab-btn:hover,
+.menu-tab-btn.active {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  border-color: transparent;
+  color: #fff;
+}
+.dish-card {
+  background: #1a1a1a;
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  height: 100%;
+}
+.dish-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+.dish-img {
+  height: 220px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  transition: transform 0.5s;
+}
+.dish-card:hover .dish-img { transform: scale(1.04); }
+.dish-badge {
+  position: absolute; top: 12px; right: 12px;
+  background: rgba(201,168,76,0.9);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+}
+.badge-gold { background: linear-gradient(135deg, var(--gold), var(--gold-dark)) !important; }
+.dish-info { padding: 1.2rem; }
+.dish-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.3rem;
+}
+.dish-price {
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.dish-desc {
+  font-size: 0.83rem;
+  color: #999;
+  line-height: 1.6;
+  margin-bottom: 0.75rem;
+}
+.dish-footer { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.dish-tag {
+  font-size: 0.78rem;
+  color: #777;
+  display: flex; align-items: center; gap: 0.3rem;
+}
+
+/* ===== GALLERY ===== */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 260px);
+  gap: 16px;
+}
+.gallery-item {
+  border-radius: 16px;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.4s, filter 0.4s;
+  filter: brightness(0.9);
+}
+.gallery-item:hover { transform: scale(1.02); filter: brightness(1.05); }
+.g-tall { grid-row: span 2; }
+.g-wide { grid-column: span 2; }
+@media (max-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+  }
+  .g-tall, .g-wide { grid-row: span 1; grid-column: span 1; }
+}
+
+/* ===== CHEFS ===== */
+.chef-card {
+  background: var(--dark-3);
+  border: 1px solid rgba(201,168,76,0.1);
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
+  transition: transform 0.3s, border-color 0.3s;
+}
+.chef-card:hover { transform: translateY(-6px); border-color: var(--gold); }
+.chef-img {
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center top;
+  margin: 0 auto 1rem;
+  border: 3px solid var(--gold);
+}
+.chef-name {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.2rem;
+}
+.chef-role {
+  font-size: 0.82rem;
+  color: var(--gold);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.75rem;
+}
+.chef-bio { font-size: 0.87rem; color: #888; line-height: 1.65; }
+.chef-social { display: flex; gap: 0.75rem; justify-content: center; margin-top: 1rem; }
+.chef-social a {
+  color: #666;
+  font-size: 1.1rem;
+  transition: color 0.2s;
+}
+.chef-social a:hover { color: var(--gold); }
+
+/* ===== TESTIMONIALS ===== */
+.review-card {
+  background: #fff;
+  border: 1px solid #ede8df;
+  border-radius: 20px;
+  padding: 2rem;
+  height: 100%;
+  transition: transform 0.3s;
+}
+.review-card:hover { transform: translateY(-4px); }
+.featured-review {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, #fffbf2, #fff8e8);
+}
+.stars { color: var(--gold); font-size: 1.1rem; margin-bottom: 0.75rem; }
+.review-card p { font-size: 0.95rem; line-height: 1.75; color: #444; font-style: italic; }
+.reviewer { font-size: 0.85rem; font-weight: 700; color: var(--gold-dark); margin-top: 1rem; }
+.carousel-ctrl {
+  width: auto; top: 50%; transform: translateY(-50%);
+  background: rgba(201,168,76,0.15);
+  border-radius: 50%;
+  width: 48px; height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold);
+  border: 1.5px solid rgba(201,168,76,0.3);
+}
+.carousel-ctrl:hover { background: var(--gold); color: #fff; }
+.carousel-ctrl-left { left: 0; }
+
+/* ===== RESERVATION ===== */
+.reservation-section {
+  background: url('https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=1400&q=80') center/cover no-repeat fixed;
+  position: relative;
+}
+.res-overlay {
+  position: absolute; inset: 0;
+  background: rgba(5,5,5,0.75);
+}
+.res-box {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 24px;
+  padding: 3rem 2.5rem;
+  backdrop-filter: blur(10px);
+}
+.res-input {
+  background: rgba(255,255,255,0.08) !important;
+  border: 1.5px solid rgba(201,168,76,0.25) !important;
+  color: #fff !important;
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.9rem;
+  transition: border-color 0.2s;
+}
+.res-input::placeholder { color: rgba(255,255,255,0.4); }
+.res-input:focus {
+  border-color: var(--gold) !important;
+  box-shadow: 0 0 0 3px rgba(201,168,76,0.15) !important;
+  background: rgba(255,255,255,0.12) !important;
+}
+.res-input option { background: #1a1a1a; }
+
+/* ===== CONTACT ===== */
+.contact-info-card {
+  background: #fff;
+  border: 1px solid #ede8df;
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  transition: transform 0.3s, border-color 0.3s;
+}
+.contact-info-card:hover { transform: translateY(-5px); border-color: var(--gold); }
+.contact-icon {
+  width: 60px; height: 60px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1rem;
+  font-size: 1.4rem;
+  color: #fff;
+}
+.contact-info-card h5 { font-weight: 700; margin-bottom: 0.5rem; }
+.contact-info-card p { color: #666; margin: 0; line-height: 1.7; }
+.map-placeholder { border-radius: 20px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+
+/* ===== FOOTER ===== */
+.footer-section {
+  background: var(--dark);
+  padding: 60px 0 30px;
+  border-top: 1px solid rgba(201,168,76,0.15);
+}
+.footer-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+.footer-desc { color: #888; font-size: 0.9rem; line-height: 1.7; }
+.social-links { display: flex; gap: 1rem; }
+.social-links a {
+  width: 38px; height: 38px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #888;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+}
+.social-links a:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
+.footer-heading {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+.footer-links { list-style: none; padding: 0; margin: 0; }
+.footer-links li { margin-bottom: 0.5rem; }
+.footer-links a { color: #888; font-size: 0.9rem; text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--gold); }
+.newsletter-input {
+  background: rgba(255,255,255,0.05) !important;
+  border: 1px solid rgba(201,168,76,0.2) !important;
+  color: #fff !important;
+  border-radius: 10px;
+  font-family: 'Cairo', sans-serif;
+}
+.newsletter-input::placeholder { color: #666; }
+.footer-divider { border-color: rgba(255,255,255,0.06); margin: 2.5rem 0 1.5rem; }
+.footer-bottom p { color: #555; font-size: 0.85rem; margin: 0; }
+
+/* ===== MENU FILTER HIDE ===== */
+.menu-item { transition: opacity 0.3s, transform 0.3s; }
+.menu-item.hidden { display: none; }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #111; }
+::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 10px; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 576px) {
+  .hero-title { font-size: 3.5rem; }
+  .res-box { padding: 1.5rem 1rem; }
+  .about-img-main { height: 320px; }
+}
+   </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand brand-logo" href="#">لا ريفا</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav me-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="#hero">الرئيسية</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">عنّا</a></li>
+        <li class="nav-item"><a class="nav-link" href="#menu">قائمة الطعام</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gallery">المعرض</a></li>
+        <li class="nav-item"><a class="nav-link" href="#chefs">طهاتنا</a></li>
+        <li class="nav-item"><a class="nav-link" href="#testimonials">آراء الضيوف</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">تواصل</a></li>
+      </ul>
+      <a href="#reservation" class="btn btn-reserve ms-3">احجز طاولة</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero" class="hero-section d-flex align-items-center">
+  <div class="hero-overlay"></div>
+  <div class="container position-relative text-center text-white">
+    <p class="hero-subtitle animate-fade-up">مطبخ عالمي راقٍ منذ ١٩٩٥</p>
+    <h1 class="hero-title animate-fade-up delay-1">لا ريفا</h1>
+    <p class="hero-desc animate-fade-up delay-2">حيث تلتقي الفنون بطعم لا يُنسى —<br/>كل طبق قصيدة، وكل لقمة ذكرى</p>
+    <div class="d-flex justify-content-center gap-3 mt-4 animate-fade-up delay-3">
+      <a href="#menu" class="btn btn-gold btn-lg">اكتشف القائمة</a>
+      <a href="#reservation" class="btn btn-outline-light btn-lg">احجز الآن</a>
+    </div>
+    <div class="hero-scroll-hint mt-5">
+      <i class="bi bi-chevron-double-down"></i>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS BAR ===== -->
+<div class="stats-bar py-4">
+  <div class="container">
+    <div class="row text-center g-3">
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <span class="stat-num" data-target="28">0</span><span class="stat-unit">+</span>
+          <p>سنة خبرة</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <span class="stat-num" data-target="150">0</span><span class="stat-unit">+</span>
+          <p>طبق أصيل</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <span class="stat-num" data-target="48">0</span><span class="stat-unit">k</span>
+          <p>ضيف سعيد</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <span class="stat-num" data-target="12">0</span><span class="stat-unit"></span>
+          <p>جائزة دولية</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="section-pad">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 order-lg-2">
+        <div class="about-img-wrap">
+          <div class="about-img-main" style="background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80')"></div>
+          <div class="about-img-badge">
+            <i class="bi bi-award-fill"></i>
+            <span>أفضل مطعم ٢٠٢٣</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 order-lg-1">
+        <span class="section-label">قصتنا</span>
+        <h2 class="section-title">أكثر من مجرد وجبة —<br/>تجربة لا تُنسى</h2>
+        <p class="section-body">منذ عام ١٩٩٥ ونحن نصنع لحظات استثنائية على موائدنا. بدأنا بحلم صغير وتحولنا إلى وجهة للذواقة من حول العالم. نؤمن أن الطعام الجيد يجمع القلوب ويصنع الذكريات.</p>
+        <p class="section-body">كل مكوّن نختاره بعناية فائقة، وكل طبق يُعدّ بشغف من قِبَل فريق من أمهر الطهاة الذين درسوا في أفضل مدارس الطهو العالمية.</p>
+        <div class="row g-3 mt-2">
+          <div class="col-sm-6">
+            <div class="feature-card">
+              <i class="bi bi-leaf-fill"></i>
+              <span>مكونات عضوية طازجة</span>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="feature-card">
+              <i class="bi bi-stars"></i>
+              <span>طهاة حاصلون على نجوم</span>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="feature-card">
+              <i class="bi bi-wine"></i>
+              <span>قائمة مشروبات مختارة</span>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="feature-card">
+              <i class="bi bi-music-note-beamed"></i>
+              <span>موسيقى حية كل مساء</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MENU ===== -->
+<section id="menu" class="section-pad bg-dark-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-label">أطباقنا</span>
+      <h2 class="section-title text-white">قائمة الطعام</h2>
+      <p class="text-muted-gold">اختر من تشكيلتنا الواسعة من الأطباق العالمية والمحلية</p>
+    </div>
+    <!-- Menu Tabs -->
+    <ul class="nav menu-tabs justify-content-center mb-5 flex-wrap gap-2" id="menuTabs">
+      <li class="nav-item"><button class="menu-tab-btn active" data-cat="all">الكل</button></li>
+      <li class="nav-item"><button class="menu-tab-btn" data-cat="starters">المقبلات</button></li>
+      <li class="nav-item"><button class="menu-tab-btn" data-cat="main">الأطباق الرئيسية</button></li>
+      <li class="nav-item"><button class="menu-tab-btn" data-cat="seafood">المأكولات البحرية</button></li>
+      <li class="nav-item"><button class="menu-tab-btn" data-cat="desserts">الحلويات</button></li>
+      <li class="nav-item"><button class="menu-tab-btn" data-cat="drinks">المشروبات</button></li>
+    </ul>
+
+    <div class="row g-4" id="menuGrid">
+
+      <!-- Starters -->
+      <div class="col-sm-6 col-lg-4 menu-item" data-cat="starters">
+        <div class="dish-card">
+          <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1541014741259-de529411b96a?w=500&q=80')">
+            <span class="dish-badge">الأكثر طلبًا</span>
+          </div>
+          <div class="dish-info">
+            <div class="d-flex justify-content-between align-items-start">
+              <h5 class="dish-name">سلطة كيزر الملكية</h5>
+              <span class="dish-price">٨٥ ج</span>
+            </div>
+            <p class="dish-desc">خس روماني، جبن بارميزان مُعتّق، كروتون محلي الصنع، صوص كيزر الكلاسيكي</p>
+            <div class="dish-footer">
+              <span class="dish-tag"><i class="bi bi-clock"></i> ١٠ دقائق</span>
+              <span class="dish-tag"><i class="bi bi-fire"></i> ٣٢٠ سعر</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-4 menu-item" data-cat="starters">
+        <div class="dish-card">
+          <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&q=80')">
+          </div>
+          <div class="dish-info">
+            <div class="d-flex justify-content-between align-items-start">
+              <h5 class="dish-name">حساء طماطم مشوي</h5>
+              <span class="dish-price">٦٥ ج</span>
+            </div>
+            <p class="dish-desc">طماطم عضوية مشوية، ريحان طازج، كريمة خفيفة، زيت زيتون بكر</p>
+            <div class="dish-footer">
+              <span class="dish-tag"><i class="bi bi-clock"></i> ١٥ دقيقة</span>
+              <span class="dish-tag"><i class="bi bi-fire"></i> ٢٨٠ سعر</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-4 menu-item" data-cat="starters">
+        <div class="dish-card">
+          <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?w=500&q=80')">
+          </div>
+          <div class="dish-info">
+            <div class="d-flex justify-content-between align-items-start">
+              <h5 class="dish-name">بروشيتا بالفطر الكمأة</h5>
+              <span class="dish-price">١٢٠ ج</span>
+            </div>
+            <p class="dish-desc">خبز عجينة خميرة، فطر بورتوبيلو، كمأة بيضاء، جبن ريكوتا، أعشاب إيطالية</p>
+            <div class="dish-footer">
+              <span class="dish-tag"><i class="bi bi-clock"></i> ١٢ دقيقة</span>
+              <span class="dish-tag"><i class="bi bi-fire"></i> ٤١٠ سعر</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main -->
+      <div class="col-sm-6 col-lg-4 menu-item" data-cat="main">
+        <div class="dish-card">
+          <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1546833998-877b37c2e5c6?w=500&q=80')">
+            <span class="dish-badge badge-gold">شيف خاص</span>
+          </div>
+          <div class="dish-info">
+            <div class="d-flex justify-content-between align-items-start">
+              <h5 class="dish-name">ريب آي واغيو A5</h5>
+              <span class="dish-price">٥٨٠ ج</span>
+            </div>
+            <p class="dish-desc">لحم بقري واغيو أصيل، صوص بيارناز، بطاطس ترافل، خضروات موسمية مشوية</p>
+            <div class="dish-footer">
+              <span class="dish-tag"><i class="bi bi-clock"></i> ٢٥ دقيقة</span>
+              <span class="dish-tag"><i class="bi bi-fire"></i> ٨٥٠ سعر</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-4 menu-item" data-cat="main">
+        <div class="dish-card">
+          <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=500&q=80')">
+          </div>
+          <div class="dish-info">
+            <div class="d-flex justify-content-between align-items-start">
+              <h5 class="dish-name">باستا كربونارا الفاخرة</h5>
+              <span class="dish-price">١٩٠ ج</span>
+            </div>
+            <p class="dish-desc">باستا طازجة يدوية، لحم خنزير بانشيتا، جبن بيكورينو، صفار بيض عضوي، فلفل أسود</p>
+            <div class="dish-footer">
+              <span class="dish-tag"><i class="bi bi-clock"></i> ٢٠ دقيقة</span>
+              <span class="dish-tag"><i class="bi bi-fire"></i> ٦٨٠ سعر</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-4 menu-item" data-cat="main">
+        <div class="dish-card">
+          <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=500&q=80')">
+          </div>
+          <div class="dish-info">
+            <div class="d-flex justify-content-between align-items-start">
+              <h5 class="dish-name">دجاج بصوص الليمون والكبر</h5>
+              <span class="dish-price">١٥٥ ج</span>
+            </div>
+            <p class="dish-desc">صدر دجاج طري، صوص ليمون وكبر، مع بطاطس مسلوقة وخضار خضراء</p>
+            <div class="dish-footer">
+              <span class="dish-tag"><i class="bi bi-clock"></i> ٢٢ دقيقة</span>
+              <span class="dish-tag"><i class="bi bi-fire"></i> ٥٢٠ سعر</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Seafood -->
+      <div class="col-sm-6 col-lg-4 menu-item" data-cat="seafood">
+        <div class="dish-card">
+          <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500&q=80')">
+            <span class="dish-badge">طازج يومياً</span>
+          </div>
+          <div class="dish-info">
+            <div class="d-flex justify-content-between align-items-start">
+              <h5 class="dish-name">سيمون مشوي بالشبت</h5>
+              <span class="dish-price">٣٤٠ ج</span>
+            </div>
+            <p class="dish-desc">سمك سيمون طازج، زيت زيتون، شبت، ليمون، مع ريزوتو الزعفران</p>
+            <div class="dish-footer">
+              <span class="dish-tag"><i class="bi bi-clock"></i> ٢٠ دقيقة</span>
+              <span class="dish-tag"><i class="bi bi-fire"></i> ٤٩٠ سعر</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-4 menu-item" data-cat="seafood">
+        <div class="dish-card">
+          <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1559742811-822873691df8?w=500&q=80')">
+          </div>
+          <div class="dish-info">
+            <div class="d-flex justify-content-between align-items-start">
+              <h5 class="dish-name">جمبري بالثوم والزبدة</h5>
+              <span class="dish-price">٢٨٠ ج</span>
+            </div>
+            <p class="dish-desc">جمبري تايجر عملاق، زبدة مُعشبة، ثوم مُحمّر، نبيذ أبيض، خبز محلي</p>
+            <div class="dish-footer">
+              <span class="dish-tag"><i class="bi bi-clock"></i> ١٨ دقيقة</span>
+              <span class="dish-tag"><i class="bi bi-fire"></i> ٣٨٠ سعر</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desserts -->
+      <div class="col-sm-6 col-lg-4 menu-item" data-cat="desserts">
+        <div class="dish-card">
+          <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1551024601-bec78aea704b?w=500&q=80')">
+            <span class="dish-badge badge-gold">الأشهر</span>
+          </div>
+          <div class="dish-info">
+            <div class="d-flex justify-content-between align-items-start">
+              <h5 class="dish-name">كريم بروليه بالفانيلا</h5>
+              <span class="dish-price">٩٥ ج</span>
+            </div>
+            <p class="dish-desc">كريمة فرنسية، فانيلا مدغشقر، سكر محروق بالبروباتش، توت طازج</p>
+            <div class="dish-footer">
+              <span class="dish-tag"><i class="bi bi-clock"></i> ٥ دقائق</span>
+              <span class="dish-tag"><i class="bi bi-fire"></i> ٣١٠ سعر</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-4 menu-item" data-cat="desserts">
+        <div class="dish-card">
+          <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1624353365286-3f8d62daad51?w=500&q=80')">
+          </div>
+          <div class="dish-info">
+            <div class="d-flex justify-content-between align-items-start">
+              <h5 class="dish-name">تيراميسو إيطالي أصيل</h5>
+              <span class="dish-price">٨٥ ج</span>
+            </div>
+            <p class="dish-desc">بسكويت سافويا، مسكاربوني، قهوة إسبريسو، كاكاو هولندي، مارسالا</p>
+            <div class="dish-footer">
+              <span class="dish-tag"><i class="bi bi-clock"></i> ٥ دقائق</span>
+              <span class="dish-tag"><i class="bi bi-fire"></i> ٤٢٠ سعر</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drinks -->
+      <div class="col-sm-6 col-lg-4 menu-item" data-cat="drinks">
+        <div class="dish-card">
+          <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1544145945-f90425340c7e?w=500&q=80')">
+          </div>
+          <div class="dish-info">
+            <div class="d-flex justify-content-between align-items-start">
+              <h5 class="dish-name">موهيتو الورد</h5>
+              <span class="dish-price">٧٥ ج</span>
+            </div>
+            <p class="dish-desc">ماء ورد، نعناع طازج، ليمون، سكر قصب، ماء فوّار، ثلج محطوم</p>
+            <div class="dish-footer">
+              <span class="dish-tag"><i class="bi bi-clock"></i> ٥ دقائق</span>
+              <span class="dish-tag"><i class="bi bi-droplet"></i> بدون كحول</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-4 menu-item" data-cat="drinks">
+        <div class="dish-card">
+          <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=80')">
+          </div>
+          <div class="dish-info">
+            <div class="d-flex justify-content-between align-items-start">
+              <h5 class="dish-name">قهوة لاتيه بالكراميل</h5>
+              <span class="dish-price">٦٥ ج</span>
+            </div>
+            <p class="dish-desc">إسبريسو مزدوج، حليب مُبخّر، صوص كراميل مصنوع يدوياً، كريمة خفيفة</p>
+            <div class="dish-footer">
+              <span class="dish-tag"><i class="bi bi-clock"></i> ٧ دقائق</span>
+              <span class="dish-tag"><i class="bi bi-cup-hot"></i> ساخن/بارد</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end menuGrid -->
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section id="gallery" class="section-pad">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-label">الأجواء</span>
+      <h2 class="section-title">معرض المطعم</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item g-tall" style="background-image:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80')"></div>
+      <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80')"></div>
+      <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=600&q=80')"></div>
+      <div class="gallery-item g-wide" style="background-image:url('https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=800&q=80')"></div>
+      <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=80')"></div>
+      <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1481833761820-0509d3217039?w=600&q=80')"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHEFS ===== -->
+<section id="chefs" class="section-pad bg-dark-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-label">فريقنا</span>
+      <h2 class="section-title text-white">طهاتنا المميزون</h2>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-sm-6 col-lg-3">
+        <div class="chef-card text-center">
+          <div class="chef-img" style="background-image:url('https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=400&q=80')"></div>
+          <h5 class="chef-name">الشيف أحمد كريم</h5>
+          <p class="chef-role">رئيس الطهاة</p>
+          <p class="chef-bio">٢٠ عاماً في مطابخ باريس وميلانو. متخصص في المطبخ الفرنسي الكلاسيكي.</p>
+          <div class="chef-social">
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-twitter-x"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="chef-card text-center">
+          <div class="chef-img" style="background-image:url('https://images.unsplash.com/photo-1583394293214-0b7b84f20e85?w=400&q=80')"></div>
+          <h5 class="chef-name">الشيف ليلى منصور</h5>
+          <p class="chef-role">شيف الحلويات</p>
+          <p class="chef-bio">خريجة Le Cordon Bleu. إبداعاتها جمعت بين الشرق والغرب في كل حلوى.</p>
+          <div class="chef-social">
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-twitter-x"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="chef-card text-center">
+          <div class="chef-img" style="background-image:url('https://images.unsplash.com/photo-1542223533-bfa1cbd335b4?w=400&q=80')"></div>
+          <h5 class="chef-name">الشيف ماركو روسي</h5>
+          <p class="chef-role">شيف المأكولات البحرية</p>
+          <p class="chef-bio">من ساحل أمالفي إلى قاهرة المعز. يجلب معه أسرار البحر المتوسط الأصيل.</p>
+          <div class="chef-social">
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-twitter-x"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="chef-card text-center">
+          <div class="chef-img" style="background-image:url('https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=400&q=80')"></div>
+          <h5 class="chef-name">الشيف سارة النجار</h5>
+          <p class="chef-role">شيف المطبخ الشرقي</p>
+          <p class="chef-bio">أعادت كتابة تاريخ المطبخ العربي بلمسة عصرية لا تُفوّت.</p>
+          <div class="chef-social">
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-twitter-x"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="testimonials" class="section-pad">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-label">آراؤهم</span>
+      <h2 class="section-title">ماذا يقول ضيوفنا؟</h2>
+    </div>
+    <div id="testimonialsCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <div class="row g-4 justify-content-center">
+            <div class="col-md-4">
+              <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"تجربة لا تُنسى! الطعام والأجواء والخدمة كلها على أعلى مستوى. سأعود بالتأكيد مع عائلتي."</p>
+                <div class="reviewer"><strong>محمد العلي</strong> — القاهرة</div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="review-card featured-review">
+                <div class="stars">★★★★★</div>
+                <p>"أكلت في أفضل مطاعم العالم، ولا ريفا لا تقل عنها شيئاً. الريب آي واغيو كان ذوبان حرفي في الفم!"</p>
+                <div class="reviewer"><strong>دينا فاروق</strong> — الإسكندرية</div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"احتفلنا بذكرى زواجنا العاشرة هنا. المفاجأة التي رتّبها الفريق لنا كانت لا تُصدق. شكراً من القلب!"</p>
+                <div class="reviewer"><strong>كريم ورانيا حسين</strong> — الجيزة</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="row g-4 justify-content-center">
+            <div class="col-md-4">
+              <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"حلوى الكريم بروليه كانت أفضل ما ذقته في حياتي. الشيف ليلى فنانة حقيقية."</p>
+                <div class="reviewer"><strong>نورا سامي</strong> — المنصورة</div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="review-card featured-review">
+                <div class="stars">★★★★★</div>
+                <p>"من أفضل المطاعم التي زرتها في مصر. الأجواء رومانسية جداً وخدمة من الدرجة الأولى."</p>
+                <div class="reviewer"><strong>أحمد الشريف</strong> — أسيوط</div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"الجمبري بالثوم والزبدة قصة حب حقيقية. زرت المطعم ١٢ مرة ولم أُخيَّب أبداً."</p>
+                <div class="reviewer"><strong>ياسمين طاهر</strong> — القاهرة</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev carousel-ctrl" type="button" data-bs-target="#testimonialsCarousel" data-bs-slide="prev">
+        <i class="bi bi-chevron-right fs-2"></i>
+      </button>
+      <button class="carousel-control-next carousel-ctrl carousel-ctrl-left" type="button" data-bs-target="#testimonialsCarousel" data-bs-slide="next">
+        <i class="bi bi-chevron-left fs-2"></i>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESERVATION ===== -->
+<section id="reservation" class="section-pad reservation-section">
+  <div class="res-overlay"></div>
+  <div class="container position-relative">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="res-box text-center">
+          <span class="section-label">احجز مكانك</span>
+          <h2 class="section-title text-white">احجز طاولتك الآن</h2>
+          <p class="text-muted-gold mb-4">تواصل معنا لتجربة عشاء لا تُنسى</p>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <input type="text" class="form-control res-input" placeholder="الاسم الكريم"/>
+            </div>
+            <div class="col-md-6">
+              <input type="tel" class="form-control res-input" placeholder="رقم الهاتف"/>
+            </div>
+            <div class="col-md-4">
+              <input type="date" class="form-control res-input"/>
+            </div>
+            <div class="col-md-4">
+              <input type="time" class="form-control res-input"/>
+            </div>
+            <div class="col-md-4">
+              <select class="form-select res-input">
+                <option>عدد الأشخاص</option>
+                <option>١ شخص</option>
+                <option>٢ شخص</option>
+                <option>٣-٤ أشخاص</option>
+                <option>٥-٦ أشخاص</option>
+                <option>٧+ أشخاص</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <textarea class="form-control res-input" rows="3" placeholder="طلبات خاصة (اختياري)..."></textarea>
+            </div>
+            <div class="col-12">
+              <button class="btn btn-gold btn-lg w-100" onclick="submitReservation()">تأكيد الحجز</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="section-pad">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-label">تواصل معنا</span>
+      <h2 class="section-title">كيف تجدنا؟</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="contact-info-card">
+          <div class="contact-icon"><i class="bi bi-geo-alt-fill"></i></div>
+          <h5>العنوان</h5>
+          <p>١٢ شارع التحرير، وسط البلد<br/>القاهرة، مصر</p>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="contact-info-card">
+          <div class="contact-icon"><i class="bi bi-clock-fill"></i></div>
+          <h5>ساعات العمل</h5>
+          <p>يومياً من ١٢:٠٠ ظهراً<br/>حتى ١٢:٠٠ منتصف الليل</p>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="contact-info-card">
+          <div class="contact-icon"><i class="bi bi-telephone-fill"></i></div>
+          <h5>اتصل بنا</h5>
+          <p>+20 10 1234 5678<br/>info@lariva.com</p>
+        </div>
+      </div>
+    </div>
+    <!-- Map placeholder -->
+    <div class="map-placeholder mt-5">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3453.779297867023!2d31.2333!3d30.0444!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sTahrir+Square!5e0!3m2!1sar!2seg!4v1699999999999!5m2!1sar!2seg"
+        width="100%" height="350" style="border:0; border-radius:16px;" allowfullscreen loading="lazy">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer-section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand">لا ريفا</div>
+        <p class="footer-desc">حيث يصبح الطعام فناً والوجبة تجربة. نرحب بكم في عالمنا منذ ١٩٩٥.</p>
+        <div class="social-links mt-3">
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+          <a href="#"><i class="bi bi-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-sm-4">
+        <h6 class="footer-heading">روابط</h6>
+        <ul class="footer-links">
+          <li><a href="#hero">الرئيسية</a></li>
+          <li><a href="#about">عنّا</a></li>
+          <li><a href="#menu">القائمة</a></li>
+          <li><a href="#gallery">المعرض</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-sm-4">
+        <h6 class="footer-heading">خدماتنا</h6>
+        <ul class="footer-links">
+          <li><a href="#">تناول الطعام</a></li>
+          <li><a href="#">التوصيل</a></li>
+          <li><a href="#">حفلات خاصة</a></li>
+          <li><a href="#">بوفيه</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4 col-sm-4">
+        <h6 class="footer-heading">النشرة البريدية</h6>
+        <p class="footer-desc">اشترك لتصلك عروضنا وأطباقنا الجديدة</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="بريدك الإلكتروني" class="form-control newsletter-input"/>
+          <button class="btn btn-gold mt-2 w-100">اشترك</button>
+        </div>
+      </div>
+    </div>
+    <hr class="footer-divider"/>
+    <div class="footer-bottom text-center">
+      <p>© ٢٠٢٤ مطعم لا ريفا — جميع الحقوق محفوظة</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast Notification -->
+<div class="position-fixed bottom-0 start-0 p-3" style="z-index:9999">
+  <div id="reserveToast" class="toast align-items-center text-white bg-success border-0" role="alert">
+    <div class="d-flex">
+      <div class="toast-body"><i class="bi bi-check-circle-fill me-2"></i>تم إرسال طلب الحجز بنجاح! سنتواصل معك قريباً.</div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

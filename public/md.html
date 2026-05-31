@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KARIM.DEV — Brutalist Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0a0a0a;--white:#f0ede8;--red:#e63946;--yellow:#ffd60a;
+  --font-display:'Anton',sans-serif;--font-mono:'IBM Plex Mono',monospace;--font-alt:'Space Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--black);font-family:var(--font-mono);overflow-x:hidden}
+
+/* MARQUEE */
+.marquee-bar{background:var(--black);padding:10px 0;overflow:hidden;border-bottom:3px solid var(--black)}
+.marquee-track{display:flex;gap:0;white-space:nowrap;animation:marquee 12s linear infinite}
+.marquee-item{font-family:var(--font-display);font-size:14px;letter-spacing:0.15em;color:var(--white);padding:0 2rem}
+.marquee-item.red{color:var(--yellow)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* NAV */
+nav{display:flex;align-items:stretch;border-bottom:3px solid var(--black);position:sticky;top:0;z-index:100;background:var(--white)}
+.nav-logo{font-family:var(--font-display);font-size:28px;padding:1rem 2rem;border-right:3px solid var(--black);text-decoration:none;color:var(--black);background:var(--yellow)}
+.nav-links{display:flex;margin-left:auto}
+.nav-links a{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;color:var(--black);padding:0 1.5rem;display:flex;align-items:center;border-left:3px solid var(--black);transition:background 0.15s,color 0.15s}
+.nav-links a:hover{background:var(--black);color:var(--white)}
+.nav-hire{background:var(--red);color:var(--white)!important}
+.nav-hire:hover{background:var(--black)!important}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:90vh;border-bottom:3px solid var(--black)}
+.hero-left{padding:4rem;border-right:3px solid var(--black);display:flex;flex-direction:column;justify-content:space-between}
+.hero-tag{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;border:2px solid var(--black);display:inline-block;padding:6px 14px;margin-bottom:2rem}
+.hero-title{font-family:var(--font-display);font-size:clamp(72px,10vw,140px);line-height:0.9;color:var(--black)}
+.hero-title .stroke{-webkit-text-stroke:3px var(--black);color:transparent}
+.hero-title .red{color:var(--red)}
+.hero-sub{font-size:14px;color:#444;line-height:1.8;max-width:400px;margin-top:2rem}
+.hero-cta{display:flex;gap:0;margin-top:2.5rem}
+.cta-main{font-family:var(--font-display);font-size:16px;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;background:var(--black);color:var(--white);padding:16px 32px;border:3px solid var(--black);transition:background 0.15s,color 0.15s}
+.cta-main:hover{background:var(--red);border-color:var(--red)}
+.cta-sec{font-family:var(--font-display);font-size:16px;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;color:var(--black);padding:16px 32px;border:3px solid var(--black);border-left:none;transition:background 0.15s}
+.cta-sec:hover{background:var(--yellow)}
+
+.hero-right{display:grid;grid-template-rows:1fr 1fr}
+.hero-img-top{background:var(--black);display:flex;align-items:center;justify-content:center;border-bottom:3px solid var(--black);position:relative;overflow:hidden}
+.hero-img-top::before{content:'FULL STACK\ADEV';white-space:pre;font-family:var(--font-display);font-size:80px;color:rgba(255,255,255,0.05);position:absolute;text-align:center;line-height:1}
+.big-x{font-family:var(--font-display);font-size:200px;color:var(--red);opacity:0.8;line-height:1}
+.hero-grid-bottom{display:grid;grid-template-columns:1fr 1fr}
+.hgb-item{padding:2rem;border-top:3px solid var(--black);border-right:3px solid var(--black)}
+.hgb-item:last-child{border-right:none}
+.hgb-num{font-family:var(--font-display);font-size:52px;color:var(--black);line-height:1}
+.hgb-label{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#666;margin-top:4px}
+
+/* WORK */
+.work{border-top:3px solid var(--black)}
+.work-header{display:flex;align-items:center;justify-content:space-between;padding:2rem 4rem;border-bottom:3px solid var(--black)}
+.work-header h2{font-family:var(--font-display);font-size:clamp(32px,5vw,56px)}
+.work-counter{font-size:11px;letter-spacing:0.15em;color:#666}
+.project-row{display:grid;grid-template-columns:60px 1fr auto;align-items:center;border-bottom:3px solid var(--black);padding:0;transition:background 0.15s;cursor:pointer}
+.project-row:hover{background:var(--yellow)}
+.project-num{font-family:var(--font-display);font-size:13px;color:#888;padding:2rem;border-right:3px solid var(--black);text-align:center}
+.project-info{padding:2rem 3rem;display:flex;align-items:center;gap:3rem}
+.project-name{font-family:var(--font-display);font-size:clamp(24px,3vw,40px)}
+.project-type{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;background:var(--black);color:var(--white);padding:4px 12px}
+.project-row:hover .project-type{background:var(--red)}
+.project-arrow{font-family:var(--font-display);font-size:40px;padding:2rem;border-left:3px solid var(--black);transition:background 0.15s}
+.project-row:hover .project-arrow{background:var(--black);color:var(--yellow)}
+.project-year{font-size:11px;color:#888;margin-top:4px}
+
+/* SKILLS */
+.skills{background:var(--black);border-top:3px solid var(--black)}
+.skills-header{padding:3rem 4rem;border-bottom:3px solid #333}
+.skills-header h2{font-family:var(--font-display);font-size:clamp(32px,5vw,64px);color:var(--white)}
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.skill-box{padding:2.5rem 2rem;border-right:3px solid #222;border-bottom:3px solid #222}
+.skill-box:nth-child(4n){border-right:none}
+.skill-box:nth-last-child(-n+4){border-bottom:none}
+.skill-icon{font-size:32px;margin-bottom:1rem}
+.skill-name{font-family:var(--font-display);font-size:20px;color:var(--white);margin-bottom:0.5rem}
+.skill-level{font-size:11px;letter-spacing:0.1em;color:#666;margin-bottom:1rem}
+.skill-bar-outer{height:3px;background:#222}
+.skill-bar-inner{height:100%;background:var(--yellow)}
+.skill-box:hover .skill-bar-inner{background:var(--red);transition:background 0.2s}
+
+/* CONTACT */
+.contact{border-top:3px solid var(--black);display:grid;grid-template-columns:1fr 1fr}
+.contact-left{padding:4rem;border-right:3px solid var(--black)}
+.contact-left h2{font-family:var(--font-display);font-size:clamp(36px,5vw,72px);line-height:0.95;margin-bottom:2rem}
+.contact-left h2 em{font-style:normal;-webkit-text-stroke:2px var(--black);color:transparent}
+.contact-form{display:flex;flex-direction:column;gap:0}
+.form-field{border:3px solid var(--black);border-bottom:none;padding:1rem 1.5rem}
+.form-field:last-of-type{border-bottom:3px solid var(--black)}
+.form-field input,.form-field textarea{width:100%;background:transparent;border:none;outline:none;font-family:var(--font-mono);font-size:13px;color:var(--black);resize:none}
+.form-field textarea{min-height:100px}
+.form-label{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:#888;margin-bottom:6px}
+.form-submit{font-family:var(--font-display);font-size:18px;letter-spacing:0.1em;text-transform:uppercase;background:var(--red);color:var(--white);border:3px solid var(--black);padding:1.2rem 2rem;cursor:pointer;margin-top:0;border-top:none;transition:background 0.15s}
+.form-submit:hover{background:var(--black)}
+.contact-right{padding:4rem;background:var(--black);display:flex;flex-direction:column;justify-content:space-between}
+.contact-info h3{font-family:var(--font-display);font-size:24px;color:var(--white);margin-bottom:2rem}
+.contact-item{padding:1.5rem 0;border-bottom:1px solid #222;display:flex;flex-direction:column;gap:4px}
+.contact-item-label{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:#555}
+.contact-item-val{font-size:15px;color:var(--white);text-decoration:none}
+.contact-item-val:hover{color:var(--yellow)}
+.social-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:2rem}
+.social-btn{font-family:var(--font-display);font-size:14px;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;color:var(--white);border:2px solid #333;padding:12px 16px;text-align:center;transition:background 0.15s,border-color 0.15s}
+.social-btn:hover{background:var(--yellow);color:var(--black);border-color:var(--yellow)}
+
+/* FOOTER */
+footer{background:var(--black);border-top:3px solid var(--black);padding:1.5rem 4rem;display:flex;align-items:center;justify-content:space-between}
+.footer-logo{font-family:var(--font-display);font-size:24px;color:var(--white)}
+.footer-copy{font-size:11px;color:#444;letter-spacing:0.08em}
+.footer-back{font-family:var(--font-display);font-size:14px;color:var(--yellow);text-decoration:none;letter-spacing:0.1em}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.6s,transform 0.6s}
+.reveal.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- Marquee -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span class="marquee-item">FULL STACK DEVELOPER</span><span class="marquee-item red">✦</span>
+    <span class="marquee-item">UI/UX DESIGNER</span><span class="marquee-item red">✦</span>
+    <span class="marquee-item">OPEN TO WORK</span><span class="marquee-item red">✦</span>
+    <span class="marquee-item">BASED IN CAIRO</span><span class="marquee-item red">✦</span>
+    <span class="marquee-item">FULL STACK DEVELOPER</span><span class="marquee-item red">✦</span>
+    <span class="marquee-item">UI/UX DESIGNER</span><span class="marquee-item red">✦</span>
+    <span class="marquee-item">OPEN TO WORK</span><span class="marquee-item red">✦</span>
+    <span class="marquee-item">BASED IN CAIRO</span><span class="marquee-item red">✦</span>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav>
+  <a href="#" class="nav-logo">KARIM.DEV</a>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact" class="nav-hire">Hire Me →</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-left">
+    <div>
+      <div class="hero-tag">Available for Freelance — 2025</div>
+      <h1 class="hero-title">
+        <span class="stroke">BUILD</span><br>
+        <span>GREAT</span><br>
+        <span class="red">THINGS.</span>
+      </h1>
+      <p class="hero-sub">I'm a full-stack developer who obsesses over clean code, fast performance, and interfaces that feel native. 7 years building products that scale.</p>
+      <div class="hero-cta">
+        <a href="#work" class="cta-main">See My Work</a>
+        <a href="#contact" class="cta-sec">Let's Talk</a>
+      </div>
+    </div>
+    <div style="font-size:11px;letter-spacing:0.1em;color:#888;text-transform:uppercase">Cairo, Egypt — UTC+2</div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-top">
+      <div class="big-x">K.</div>
+    </div>
+    <div class="hero-grid-bottom">
+      <div class="hgb-item">
+        <div class="hgb-num">85+</div>
+        <div class="hgb-label">Projects Done</div>
+      </div>
+      <div class="hgb-item">
+        <div class="hgb-num">7yr</div>
+        <div class="hgb-label">Experience</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Work -->
+<section id="work" class="work">
+  <div class="work-header reveal">
+    <h2>SELECTED WORK</h2>
+    <span class="work-counter">04 PROJECTS</span>
+  </div>
+  <div class="project-row reveal">
+    <div class="project-num">01</div>
+    <div class="project-info">
+      <div>
+        <div class="project-name">STORE ENGINE</div>
+        <div class="project-year">2024</div>
+      </div>
+      <span class="project-type">E-Commerce Platform</span>
+    </div>
+    <div class="project-arrow">→</div>
+  </div>
+  <div class="project-row reveal">
+    <div class="project-num">02</div>
+    <div class="project-info">
+      <div>
+        <div class="project-name">FLUX DASHBOARD</div>
+        <div class="project-year">2024</div>
+      </div>
+      <span class="project-type">SaaS Analytics</span>
+    </div>
+    <div class="project-arrow">→</div>
+  </div>
+  <div class="project-row reveal">
+    <div class="project-num">03</div>
+    <div class="project-info">
+      <div>
+        <div class="project-name">MEDLINK API</div>
+        <div class="project-year">2023</div>
+      </div>
+      <span class="project-type">Healthcare Backend</span>
+    </div>
+    <div class="project-arrow">→</div>
+  </div>
+  <div class="project-row reveal">
+    <div class="project-num">04</div>
+    <div class="project-info">
+      <div>
+        <div class="project-name">CIVIC PORTAL</div>
+        <div class="project-year">2023</div>
+      </div>
+      <span class="project-type">Government Web App</span>
+    </div>
+    <div class="project-arrow">→</div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills" class="skills">
+  <div class="skills-header reveal">
+    <h2>SKILLS &<br>TOOLS</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-box reveal">
+      <div class="skill-icon">⚛</div>
+      <div class="skill-name">React / Next</div>
+      <div class="skill-level">EXPERT · 6 YEARS</div>
+      <div class="skill-bar-outer"><div class="skill-bar-inner" style="width:95%"></div></div>
+    </div>
+    <div class="skill-box reveal">
+      <div class="skill-icon">🛠</div>
+      <div class="skill-name">Node.js</div>
+      <div class="skill-level">EXPERT · 5 YEARS</div>
+      <div class="skill-bar-outer"><div class="skill-bar-inner" style="width:90%"></div></div>
+    </div>
+    <div class="skill-box reveal">
+      <div class="skill-icon">🐘</div>
+      <div class="skill-name">PostgreSQL</div>
+      <div class="skill-level">ADVANCED · 4 YEARS</div>
+      <div class="skill-bar-outer"><div class="skill-bar-inner" style="width:85%"></div></div>
+    </div>
+    <div class="skill-box reveal">
+      <div class="skill-icon">☁</div>
+      <div class="skill-name">AWS / Cloud</div>
+      <div class="skill-level">ADVANCED · 3 YEARS</div>
+      <div class="skill-bar-outer"><div class="skill-bar-inner" style="width:80%"></div></div>
+    </div>
+    <div class="skill-box reveal">
+      <div class="skill-icon">🐳</div>
+      <div class="skill-name">Docker / K8s</div>
+      <div class="skill-level">INTERMEDIATE</div>
+      <div class="skill-bar-outer"><div class="skill-bar-inner" style="width:72%"></div></div>
+    </div>
+    <div class="skill-box reveal">
+      <div class="skill-icon">🎨</div>
+      <div class="skill-name">Figma / UI</div>
+      <div class="skill-level">ADVANCED</div>
+      <div class="skill-bar-outer"><div class="skill-bar-inner" style="width:88%"></div></div>
+    </div>
+    <div class="skill-box reveal">
+      <div class="skill-icon">🦀</div>
+      <div class="skill-name">TypeScript</div>
+      <div class="skill-level">EXPERT</div>
+      <div class="skill-bar-outer"><div class="skill-bar-inner" style="width:93%"></div></div>
+    </div>
+    <div class="skill-box reveal">
+      <div class="skill-icon">🤖</div>
+      <div class="skill-name">AI / LLM APIs</div>
+      <div class="skill-level">GROWING · 2 YEARS</div>
+      <div class="skill-bar-outer"><div class="skill-bar-inner" style="width:70%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact">
+  <div class="contact-left reveal">
+    <h2>LET'S<br><em>BUILD</em><br>TOGETHER.</h2>
+    <form class="contact-form" onsubmit="return false">
+      <div class="form-field">
+        <div class="form-label">Your Name</div>
+        <input type="text" placeholder="Ahmed Hassan">
+      </div>
+      <div class="form-field">
+        <div class="form-label">Email Address</div>
+        <input type="email" placeholder="you@company.com">
+      </div>
+      <div class="form-field">
+        <div class="form-label">Tell me about your project</div>
+        <textarea placeholder="I need a full-stack app that..."></textarea>
+      </div>
+      <button class="form-submit">SEND MESSAGE →</button>
+    </form>
+  </div>
+  <div class="contact-right reveal">
+    <div class="contact-info">
+      <h3>GET IN TOUCH</h3>
+      <div class="contact-item">
+        <span class="contact-item-label">Email</span>
+        <a href="mailto:karim@dev.io" class="contact-item-val">karim@dev.io</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-item-label">Location</span>
+        <span class="contact-item-val">Cairo, Egypt 🇪🇬</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-item-label">Availability</span>
+        <span class="contact-item-val" style="color:#ffd60a">Open to Projects</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-item-label">Response Time</span>
+        <span class="contact-item-val">Within 24 hours</span>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;letter-spacing:0.15em;color:#444;text-transform:uppercase;margin-bottom:12px">Find me online</div>
+      <div class="social-grid">
+        <a href="#" class="social-btn">GitHub</a>
+        <a href="#" class="social-btn">LinkedIn</a>
+        <a href="#" class="social-btn">Twitter</a>
+        <a href="#" class="social-btn">Dribbble</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">KARIM.DEV</div>
+  <div class="footer-copy">© 2025 — ALL RIGHTS RESERVED</div>
+  <a href="#" class="footer-back">↑ BACK TO TOP</a>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target)}}),{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}}));
+</script>
+</body>
+</html>

@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="لوكس ستور - متجرك الإلكتروني الشامل للإلكترونيات والأزياء والمنزل والرياضة">
+  <meta name="keywords" content="متجر الكتروني, تسوق اونلاين, إلكترونيات, ازياء, منزل">
+  <meta property="og:title" content="LUXSTORE - تسوق بذوق رفيع">
+  <meta property="og:description" content="أفضل المنتجات بأسعار مميزة">
+  <title>LUXSTORE | متجرك الإلكتروني الشامل</title>
+
+  <!-- Icons & Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== LOADING ===== -->
+<div id="loading-screen">
+  <div class="loader-logo">LUXSTORE</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+  <p style="color:rgba(255,255,255,0.4);font-size:.85rem;margin-top:1rem">جاري تحميل التجربة...</p>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div id="toast-container"></div>
+
+<!-- ===== CART OVERLAY ===== -->
+<div id="cart-overlay" class="cart-overlay"></div>
+
+<!-- ===== CART SIDEBAR ===== -->
+<aside id="cart-sidebar">
+  <div class="cart-header">
+    <h3><i class="fas fa-shopping-cart" style="margin-left:8px"></i>سلة التسوق (<span class="cart-count">0</span>)</h3>
+    <button class="cart-close" id="cart-close"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <div class="no-results"><i class="fas fa-shopping-cart"></i><h3>السلة فارغة</h3><p>أضف منتجات لتبدأ التسوق</p></div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>المجموع الكلي</span>
+      <span id="cart-total">0 ر.س</span>
+    </div>
+    <a href="checkout.html" class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:10px">
+      <i class="fas fa-lock"></i> إتمام الشراء
+    </a>
+    <a href="cart.html" class="btn btn-dark" style="width:100%;justify-content:center">
+      عرض السلة كاملة
+    </a>
+  </div>
+</aside>
+
+<!-- ===== QUICK VIEW MODAL ===== -->
+<div id="quick-view-modal" style="display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center">
+  <div id="qv-overlay" style="position:absolute;inset:0;background:rgba(0,0,0,0.7)"></div>
+  <div style="position:relative;background:white;border-radius:20px;padding:30px;max-width:800px;width:90%;max-height:90vh;overflow-y:auto;z-index:1">
+    <button onclick="QuickView.close()" style="position:absolute;top:15px;left:15px;background:none;border:none;font-size:1.5rem;cursor:pointer;color:#333"><i class="fas fa-times"></i></button>
+    <div id="qv-content"></div>
+  </div>
+</div>
+
+<!-- ===== TOP BAR ===== -->
+<div class="top-bar">
+  <div class="container">
+    <div class="top-bar-left">
+      <span><i class="fas fa-truck"></i> شحن مجاني للطلبات فوق 300 ر.س</span>
+      <span><i class="fas fa-shield-alt"></i> ضمان الاسترجاع 30 يوم</span>
+    </div>
+    <div class="top-bar-right">
+      <a href="track-order.html"><i class="fas fa-map-marker-alt"></i> تتبع طلبك</a>
+      <a href="compare.html"><i class="fas fa-balance-scale"></i> المقارنة</a>
+      <a href="account.html"><i class="fas fa-user"></i> تسجيل الدخول</a>
+      <span>|</span>
+      <a href="contact.html">اتصل بنا</a>
+      <span>|</span>
+      <select style="background:none;border:none;color:inherit;font-family:inherit;font-size:inherit;cursor:pointer">
+        <option>🇸🇦 SAR</option>
+        <option>🇺🇸 USD</option>
+        <option>🇪🇺 EUR</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="container">
+    <div class="header-main">
+      <!-- Logo -->
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><i class="fas fa-bolt"></i></div>
+        LUX<span>STORE</span>
+      </a>
+
+      <!-- Search -->
+      <div class="search-bar">
+        <form id="search-form">
+          <select>
+            <option>كل الأقسام</option>
+            <option>الإلكترونيات</option>
+            <option>الأزياء</option>
+            <option>المنزل</option>
+            <option>الرياضة</option>
+          </select>
+          <input type="text" id="search-input" placeholder="ابحث عن منتجك المفضل...">
+          <button type="submit"><i class="fas fa-search"></i></button>
+        </form>
+      </div>
+
+      <!-- Actions -->
+      <div class="header-actions">
+        <a href="account.html" class="header-btn">
+          <i class="fas fa-user"></i>
+          <span>حسابي</span>
+        </a>
+        <a href="wishlist.html" class="header-btn">
+          <i class="far fa-heart"></i>
+          <span>المفضلة</span>
+          <span class="badge wishlist-count">0</span>
+        </a>
+        <button class="header-btn open-cart" style="position:relative">
+          <i class="fas fa-shopping-cart"></i>
+          <span>السلة</span>
+          <span class="badge cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <!-- Categories Dropdown -->
+      <div class="nav-categories">
+        <button class="categories-btn">
+          <i class="fas fa-bars"></i> كل الأقسام
+        </button>
+        <div class="categories-dropdown">
+          <a href="category.html?cat=electronics" class="cat-item"><i class="fas fa-laptop"></i>الإلكترونيات</a>
+          <a href="category.html?cat=fashion" class="cat-item"><i class="fas fa-tshirt"></i>الأزياء والملابس</a>
+          <a href="category.html?cat=home" class="cat-item"><i class="fas fa-home"></i>المنزل والمطبخ</a>
+          <a href="category.html?cat=sports" class="cat-item"><i class="fas fa-dumbbell"></i>الرياضة واللياقة</a>
+          <a href="category.html?cat=beauty" class="cat-item"><i class="fas fa-spa"></i>الجمال والعناية</a>
+          <a href="category.html?cat=books" class="cat-item"><i class="fas fa-book"></i>الكتب والتعليم</a>
+          <a href="category.html?cat=kids" class="cat-item"><i class="fas fa-baby"></i>الأطفال والألعاب</a>
+          <a href="category.html?cat=food" class="cat-item"><i class="fas fa-utensils"></i>الغذاء والمشروبات</a>
+          <a href="category.html?cat=garden" class="cat-item"><i class="fas fa-seedling"></i>الحديقة والديكور</a>
+          <a href="category.html?cat=automotive" class="cat-item"><i class="fas fa-car"></i>السيارات والدراجات</a>
+          <a href="category.html" class="cat-item" style="color:var(--accent2)"><i class="fas fa-th-large"></i>جميع الأقسام →</a>
+        </div>
+      </div>
+
+      <!-- Nav Links -->
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">الرئيسية</a></li>
+        <li><a href="deals.html">العروض <span class="badge-hot">HOT</span></a></li>
+        <li><a href="new-arrivals.html">وصل حديثاً</a></li>
+        <li><a href="brands.html">الماركات</a></li>
+        <li><a href="blog.html">المدونة</a></li>
+        <li><a href="about.html">من نحن</a></li>
+        <li><a href="contact.html">اتصل بنا</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <span class="nav-phone"><i class="fas fa-phone"></i> 920-XXX-XXX</span>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- ===== HERO SLIDER ===== -->
+<section class="hero">
+  <div class="hero-slides">
+
+    <!-- Slide 1 -->
+    <div class="slide">
+      <div class="slide-bg" style="background-image:url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1400&q=80')"></div>
+      <div class="slide-overlay"></div>
+      <div class="container">
+        <div class="slide-content">
+          <span class="slide-badge">⚡ تخفيضات حصرية</span>
+          <h1>الإلكترونيات<br>بأفضل الأسعار</h1>
+          <p>اكتشف أحدث المنتجات التقنية بخصومات تصل إلى 50% على أكبر الماركات العالمية</p>
+          <div class="slide-btns">
+            <a href="category.html?cat=electronics" class="btn btn-primary"><i class="fas fa-bolt"></i> تسوق الآن</a>
+            <a href="deals.html" class="btn btn-outline">كل العروض</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide">
+      <div class="slide-bg" style="background-image:url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1400&q=80')"></div>
+      <div class="slide-overlay"></div>
+      <div class="container">
+        <div class="slide-content">
+          <span class="slide-badge">✨ كوليكشن جديد</span>
+          <h1>أزياء راقية<br>لكل المناسبات</h1>
+          <p>اكتشف أحدث صيحات الموضة من أشهر الماركات العالمية بأسعار لا تقاوم</p>
+          <div class="slide-btns">
+            <a href="category.html?cat=fashion" class="btn btn-primary"><i class="fas fa-crown"></i> اكتشف المجموعة</a>
+            <a href="brands.html" class="btn btn-outline">الماركات</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide">
+      <div class="slide-bg" style="background-image:url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1400&q=80')"></div>
+      <div class="slide-overlay"></div>
+      <div class="container">
+        <div class="slide-content">
+          <span class="slide-badge">🏠 تجديد منزلك</span>
+          <h1>أجمل<br>ديكورات المنزل</h1>
+          <p>حوّل منزلك إلى جنة بأفضل الأثاث والديكورات والأجهزة المنزلية الحديثة</p>
+          <div class="slide-btns">
+            <a href="category.html?cat=home" class="btn btn-primary"><i class="fas fa-home"></i> تسوق المنزل</a>
+            <a href="new-arrivals.html" class="btn btn-outline">وصل حديثاً</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Controls -->
+  <button class="hero-arrow prev"><i class="fas fa-chevron-right"></i></button>
+  <button class="hero-arrow next"><i class="fas fa-chevron-left"></i></button>
+  <div class="hero-controls">
+    <div class="hero-dot active"></div>
+    <div class="hero-dot"></div>
+    <div class="hero-dot"></div>
+  </div>
+</section>
+
+<!-- ===== FEATURES STRIP ===== -->
+<div class="features-strip">
+  <div class="container">
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-shipping-fast"></i></div>
+        <div class="feature-text"><h4>شحن سريع</h4><p>توصيل في 24-48 ساعة</p></div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+        <div class="feature-text"><h4>ضمان الأصالة</h4><p>جميع المنتجات أصلية 100%</p></div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-undo-alt"></i></div>
+        <div class="feature-text"><h4>إرجاع مجاني</h4><p>خلال 30 يوم بدون شروط</p></div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-headset"></i></div>
+        <div class="feature-text"><h4>دعم 24/7</h4><p>فريق دعم متخصص على مدار الساعة</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CATEGORIES STRIP ===== -->
+<div class="cats-strip">
+  <div class="container">
+    <div class="section-header" style="margin-bottom:20px">
+      <div>
+        <h2 class="section-title">تسوق حسب القسم</h2>
+        <p class="section-subtitle">اكتشف مئات المنتجات في كل قسم</p>
+      </div>
+      <a href="category.html" class="view-all">كل الأقسام <i class="fas fa-arrow-left"></i></a>
+    </div>
+    <div class="cats-grid">
+      <a href="category.html?cat=electronics" class="cat-card">
+        <div class="cat-icon"><i class="fas fa-laptop"></i></div>
+        <span>إلكترونيات</span>
+      </a>
+      <a href="category.html?cat=fashion" class="cat-card">
+        <div class="cat-icon"><i class="fas fa-tshirt"></i></div>
+        <span>أزياء</span>
+      </a>
+      <a href="category.html?cat=home" class="cat-card">
+        <div class="cat-icon"><i class="fas fa-home"></i></div>
+        <span>المنزل</span>
+      </a>
+      <a href="category.html?cat=sports" class="cat-card">
+        <div class="cat-icon"><i class="fas fa-dumbbell"></i></div>
+        <span>رياضة</span>
+      </a>
+      <a href="category.html?cat=beauty" class="cat-card">
+        <div class="cat-icon"><i class="fas fa-spa"></i></div>
+        <span>جمال</span>
+      </a>
+      <a href="category.html?cat=kids" class="cat-card">
+        <div class="cat-icon"><i class="fas fa-baby"></i></div>
+        <span>أطفال</span>
+      </a>
+      <a href="category.html?cat=books" class="cat-card">
+        <div class="cat-icon"><i class="fas fa-book"></i></div>
+        <span>كتب</span>
+      </a>
+      <a href="category.html?cat=automotive" class="cat-card">
+        <div class="cat-icon"><i class="fas fa-car"></i></div>
+        <span>سيارات</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MINI BANNERS ===== -->
+<div class="mini-banners">
+  <div class="container">
+    <div class="grid">
+      <div class="mini-banner" onclick="location.href='deals.html'">
+        <div class="mini-banner-bg" style="background-image:url('https://images.unsplash.com/photo-1498049794561-7780e7231661?w=600&q=80')"></div>
+        <div class="mini-banner-overlay" style="background:linear-gradient(135deg,rgba(255,107,53,0.8),rgba(0,0,0,0.4))"></div>
+        <div class="mini-banner-content"><h3>⚡ أفضل الصفقات</h3><p>خصومات يومية حصرية</p></div>
+      </div>
+      <div class="mini-banner" onclick="location.href='category.html?cat=fashion'">
+        <div class="mini-banner-bg" style="background-image:url('https://images.unsplash.com/photo-1445205170230-053b83016050?w=600&q=80')"></div>
+        <div class="mini-banner-overlay" style="background:linear-gradient(135deg,rgba(10,10,10,0.7),transparent)"></div>
+        <div class="mini-banner-content"><h3>✨ أزياء الموسم</h3><p>أحدث الكوليكشنات</p></div>
+      </div>
+      <div class="mini-banner" onclick="location.href='new-arrivals.html'">
+        <div class="mini-banner-bg" style="background-image:url('https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600&q=80')"></div>
+        <div class="mini-banner-overlay" style="background:linear-gradient(135deg,rgba(39,174,96,0.7),transparent)"></div>
+        <div class="mini-banner-content"><h3>🆕 وصل حديثاً</h3><p>أحدث المنتجات</p></div>
+      </div>
+      <div class="mini-banner" onclick="location.href='category.html?cat=sports'">
+        <div class="mini-banner-bg" style="background-image:url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&q=80')"></div>
+        <div class="mini-banner-overlay" style="background:linear-gradient(135deg,rgba(52,152,219,0.7),transparent)"></div>
+        <div class="mini-banner-content"><h3>💪 مستلزمات الرياضة</h3><p>لحياة أكثر نشاطاً</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== COUNTDOWN ===== -->
+<section class="countdown-section">
+  <div class="container">
+    <div class="countdown-inner">
+      <div class="countdown-text">
+        <h2>⏰ عرض محدود الوقت!</h2>
+        <p>لا تفوّت أفضل الصفقات قبل انتهاء العرض الخاص</p>
+        <a href="deals.html" class="btn btn-white" style="margin-top:1rem">تسوق العروض الآن</a>
+      </div>
+      <div class="countdown-timer">
+        <div class="time-block"><div class="num" id="cd-days">03</div><div class="label">يوم</div></div>
+        <div class="time-sep">:</div>
+        <div class="time-block"><div class="num" id="cd-hours">12</div><div class="label">ساعة</div></div>
+        <div class="time-sep">:</div>
+        <div class="time-block"><div class="num" id="cd-mins">45</div><div class="label">دقيقة</div></div>
+        <div class="time-sep">:</div>
+        <div class="time-block"><div class="num" id="cd-secs">00</div><div class="label">ثانية</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURED PRODUCTS ===== -->
+<section class="section bg-white" id="products-section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">منتجاتنا المميزة</h2>
+        <p class="section-subtitle">اكتشف أفضل وأشهر المنتجات لدينا</p>
+      </div>
+      <a href="products.html" class="view-all">عرض الكل <i class="fas fa-arrow-left"></i></a>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" data-cat="all">الكل</button>
+      <button class="tab-btn" data-cat="electronics">إلكترونيات</button>
+      <button class="tab-btn" data-cat="fashion">أزياء</button>
+      <button class="tab-btn" data-cat="home">المنزل</button>
+      <button class="tab-btn" data-cat="sports">رياضة</button>
+    </div>
+
+    <div class="products-grid" id="products-grid"></div>
+  </div>
+</section>
+
+<!-- ===== DEALS SECTION ===== -->
+<section class="deals-section">
+  <div class="container">
+    <div class="section-header" style="margin-bottom:24px">
+      <div>
+        <h2 class="section-title" style="color:white">صفقات لا تُفوَّت</h2>
+        <p class="section-subtitle" style="color:rgba(255,255,255,0.5)">تخفيضات ضخمة على أشهر الماركات</p>
+      </div>
+      <a href="deals.html" class="view-all" style="color:var(--accent)">كل العروض <i class="fas fa-arrow-left"></i></a>
+    </div>
+    <div class="deals-grid">
+      <div class="deal-banner" onclick="location.href='category.html?cat=electronics'">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80" alt="إلكترونيات">
+        <div class="deal-info">
+          <span class="p-badge sale" style="margin-bottom:8px;display:inline-block">خصم 40%</span>
+          <h3>سماعات وأجهزة صوت</h3>
+          <p>أفضل الماركات بأسعار مذهلة</p>
+          <button class="btn btn-primary btn-sm">تسوق الآن</button>
+        </div>
+      </div>
+      <div class="deal-banner" onclick="location.href='category.html?cat=fashion'">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80" alt="أزياء">
+        <div class="deal-info">
+          <span class="p-badge hot" style="margin-bottom:8px;display:inline-block">الأكثر مبيعاً</span>
+          <h3>أحذية رياضية</h3>
+          <p>Nike, Adidas, Puma وأكثر</p>
+          <button class="btn btn-primary btn-sm">اكتشف</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEW ARRIVALS ===== -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">وصل حديثاً</h2>
+        <p class="section-subtitle">أحدث المنتجات في متجرنا</p>
+      </div>
+      <a href="new-arrivals.html" class="view-all">الكل <i class="fas fa-arrow-left"></i></a>
+    </div>
+    <div class="products-grid" id="new-grid"></div>
+  </div>
+</section>
+
+<!-- ===== BRANDS ===== -->
+<section class="brands-strip">
+  <div class="container">
+    <div class="section-header" style="margin-bottom:20px">
+      <h2 class="section-title">ماركاتنا المعتمدة</h2>
+    </div>
+    <div class="brands-track">
+      <div class="brand-logo">APPLE</div>
+      <div class="brand-logo">SAMSUNG</div>
+      <div class="brand-logo">SONY</div>
+      <div class="brand-logo">NIKE</div>
+      <div class="brand-logo">ADIDAS</div>
+      <div class="brand-logo">ROLEX</div>
+      <div class="brand-logo">GUCCI</div>
+      <div class="brand-logo">CHANEL</div>
+      <div class="brand-logo">LG</div>
+      <div class="brand-logo">ASUS</div>
+      <div class="brand-logo">CANON</div>
+      <div class="brand-logo">DELL</div>
+      <div class="brand-logo">PHILIPS</div>
+      <div class="brand-logo">IKEA</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">ماذا يقول عملاؤنا</h2>
+        <p class="section-subtitle">آراء حقيقية من عملائنا الكرام</p>
+      </div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-header">
+          <div class="testimonial-avatar">أ</div>
+          <div><div class="testimonial-name">أحمد السعيد</div><div class="testimonial-date">15 نوفمبر 2024</div></div>
+        </div>
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">تجربة تسوق رائعة جداً! المنتج وصل بحالة ممتازة والشحن كان سريعاً. أنصح الجميع بالتسوق من لوكس ستور.</p>
+        <div class="testimonial-product"><span>تم شراء: سماعات AirMax Pro</span></div>
+      </div>
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-header">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg,#e74c3c,#c0392b)">س</div>
+          <div><div class="testimonial-name">سارة محمد</div><div class="testimonial-date">22 أكتوبر 2024</div></div>
+        </div>
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">أفضل متجر إلكتروني في المنطقة! الأسعار منافسة والخدمة ممتازة. طاقم الدعم محترف جداً وحل مشكلتي بسرعة.</p>
+        <div class="testimonial-product"><span>تم شراء: حقيبة جلد فاخرة</span></div>
+      </div>
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-header">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg,#27ae60,#229954)">م</div>
+          <div><div class="testimonial-name">محمد الخالد</div><div class="testimonial-date">5 ديسمبر 2024</div></div>
+        </div>
+        <div class="testimonial-stars">★★★★☆</div>
+        <p class="testimonial-text">منتجات أصلية 100% وأسعار معقولة. الشحن أخذ يوماً إضافياً لكن المنتج كان يستحق الانتظار. سأتسوق مجدداً.</p>
+        <div class="testimonial-product"><span>تم شراء: ساعة ذكية Series X</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEWSLETTER ===== -->
+<section class="newsletter">
+  <div class="container">
+    <div class="newsletter-inner">
+      <div class="newsletter-text">
+        <h2>📧 اشترك في النشرة البريدية</h2>
+        <p>احصل على أحدث العروض والتخفيضات الحصرية مباشرة في بريدك</p>
+      </div>
+      <form class="newsletter-form" id="newsletter-form">
+        <input type="email" placeholder="أدخل بريدك الإلكتروني...">
+        <button type="submit">اشترك الآن</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- About -->
+        <div class="footer-about">
+          <a href="index.html" class="logo" style="color:white;margin-bottom:16px;display:flex">
+            <div class="logo-icon"><i class="fas fa-bolt"></i></div>
+            LUX<span>STORE</span>
+          </a>
+          <p>متجرك الإلكتروني الشامل الذي يوفر أفضل المنتجات من أشهر الماركات العالمية بأسعار تنافسية وخدمة عملاء استثنائية.</p>
+          <div class="social-links">
+            <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-snapchat-ghost"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+
+        <!-- Links -->
+        <div class="footer-col">
+          <h4>روابط سريعة</h4>
+          <ul>
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="deals.html">العروض الخاصة</a></li>
+            <li><a href="new-arrivals.html">وصل حديثاً</a></li>
+            <li><a href="brands.html">الماركات</a></li>
+            <li><a href="blog.html">المدونة</a></li>
+            <li><a href="about.html">من نحن</a></li>
+          </ul>
+        </div>
+
+        <!-- Customer Service -->
+        <div class="footer-col">
+          <h4>خدمة العملاء</h4>
+          <ul>
+            <li><a href="account.html">حسابي</a></li>
+            <li><a href="orders.html">طلباتي</a></li>
+            <li><a href="track-order.html">تتبع طلبك</a></li>
+            <li><a href="returns.html">الإرجاع والاستبدال</a></li>
+            <li><a href="faq.html">الأسئلة الشائعة</a></li>
+            <li><a href="contact.html">تواصل معنا</a></li>
+          </ul>
+        </div>
+
+        <!-- Policies -->
+        <div class="footer-col">
+          <h4>السياسات</h4>
+          <ul>
+            <li><a href="privacy.html">سياسة الخصوصية</a></li>
+            <li><a href="terms.html">شروط الاستخدام</a></li>
+            <li><a href="shipping.html">سياسة الشحن</a></li>
+            <li><a href="returns.html">سياسة الإرجاع</a></li>
+            <li><a href="warranty.html">الضمان</a></li>
+            <li><a href="sitemap.html">خريطة الموقع</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-col">
+          <h4>تواصل معنا</h4>
+          <div class="footer-contact">
+            <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>الرياض، المملكة العربية السعودية</span></div>
+            <div class="contact-item"><i class="fas fa-phone"></i><span>+966 920 XXX XXX</span></div>
+            <div class="contact-item"><i class="fas fa-envelope"></i><span>info@luxstore.com</span></div>
+            <div class="contact-item"><i class="fas fa-clock"></i><span>السبت - الخميس: 9ص - 10م</span></div>
+          </div>
+          <div style="margin-top:16px">
+            <p style="font-size:.8rem;color:rgba(255,255,255,0.4);margin-bottom:10px">حمّل التطبيق:</p>
+            <div style="display:flex;gap:8px">
+              <a href="#" class="btn btn-sm" style="background:rgba(255,255,255,0.1);color:white;font-size:.75rem"><i class="fab fa-apple"></i> App Store</a>
+              <a href="#" class="btn btn-sm" style="background:rgba(255,255,255,0.1);color:white;font-size:.75rem"><i class="fab fa-google-play"></i> Google Play</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Bottom -->
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2024 LUXSTORE. جميع الحقوق محفوظة. صُنع بـ ❤️</p>
+      <div class="payment-icons">
+        <span class="pay-icon">VISA</span>
+        <span class="pay-icon">MASTER</span>
+        <span class="pay-icon">MADA</span>
+        <span class="pay-icon">APPLE PAY</span>
+        <span class="pay-icon">STC PAY</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== STICKY MOBILE CART ===== -->
+<div class="sticky-buy" style="display:none">
+  <button class="btn btn-primary" style="flex:1" id="sticky-cart-btn">
+    <i class="fas fa-shopping-cart"></i> السلة (<span class="cart-count">0</span>)
+  </button>
+  <a href="wishlist.html" class="btn btn-dark"><i class="fas fa-heart"></i></a>
+</div>
+
+<!-- ===== BACK TO TOP ===== -->
+<button id="back-to-top"><i class="fas fa-chevron-up"></i></button>
+
+<script src="main.js"></script>
+</body>
+</html>

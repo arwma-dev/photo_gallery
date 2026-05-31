@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المنتجات - LUXSTORE</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page-header { background: linear-gradient(135deg, var(--primary), var(--secondary)); padding: 40px 0; color: white; }
+    .page-header h1 { font-size: 2rem; font-weight: 800; margin-bottom: 8px; }
+    .breadcrumb { display: flex; gap: 8px; align-items: center; font-size: .85rem; color: rgba(255,255,255,0.6); }
+    .breadcrumb a { color: rgba(255,255,255,0.6); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--accent); }
+    .products-page { padding: 30px 0; }
+    .products-layout { display: grid; grid-template-columns: 260px 1fr; gap: 24px; }
+    /* FILTERS SIDEBAR */
+    .filters-sidebar { background: white; border-radius: var(--radius); padding: 24px; height: fit-content; position: sticky; top: 80px; }
+    .filter-group { margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 20px; }
+    .filter-group:last-child { border-bottom: none; margin-bottom: 0; }
+    .filter-title { font-weight: 700; font-size: .95rem; margin-bottom: 14px; display: flex; justify-content: space-between; cursor: pointer; }
+    .filter-option { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; cursor: pointer; }
+    .filter-option input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); }
+    .filter-option label { font-size: .88rem; cursor: pointer; flex: 1; }
+    .filter-option .count { font-size: .75rem; color: var(--gray); background: var(--light); padding: 2px 8px; border-radius: 20px; }
+    .price-range { display: flex; flex-direction: column; gap: 10px; }
+    .price-inputs { display: flex; gap: 10px; }
+    .price-inputs input { flex: 1; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-family: var(--font-ar); font-size: .85rem; }
+    .range-slider { width: 100%; accent-color: var(--accent); }
+    .color-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .color-dot { width: 28px; height: 28px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: var(--transition); }
+    .color-dot:hover, .color-dot.active { border-color: var(--primary); transform: scale(1.2); }
+    .rating-filter { display: flex; flex-direction: column; gap: 8px; }
+    .rating-option { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: .88rem; }
+    .rating-option .stars { color: var(--gold); }
+    .apply-filters { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: var(--radius-sm); font-family: var(--font-ar); font-weight: 700; cursor: pointer; margin-top: 10px; transition: var(--transition); }
+    .apply-filters:hover { background: var(--accent); color: var(--primary); }
+    .clear-filters { width: 100%; padding: 10px; background: none; border: 1px solid var(--border); color: var(--gray); border-radius: var(--radius-sm); font-family: var(--font-ar); cursor: pointer; margin-top: 8px; }
+    /* SORT BAR */
+    .sort-bar { display: flex; justify-content: space-between; align-items: center; background: white; padding: 16px 20px; border-radius: var(--radius); margin-bottom: 20px; }
+    .results-count { font-size: .88rem; color: var(--gray); }
+    .results-count strong { color: var(--primary); }
+    .sort-right { display: flex; align-items: center; gap: 12px; }
+    .sort-select { padding: 8px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-family: var(--font-ar); font-size: .85rem; cursor: pointer; }
+    .view-btns { display: flex; gap: 6px; }
+    .view-btn { width: 36px; height: 36px; border: 1px solid var(--border); background: white; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition); }
+    .view-btn.active, .view-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+    .products-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .products-grid-list { display: flex; flex-direction: column; gap: 16px; }
+    .product-card-list { display: grid; grid-template-columns: 200px 1fr; background: white; border-radius: var(--radius); overflow: hidden; transition: var(--transition); }
+    .product-card-list:hover { box-shadow: var(--hover-shadow); }
+    .product-card-list .product-img { height: 200px; }
+    .product-card-list .product-info { padding: 20px; }
+    /* PAGINATION */
+    .pagination { display: flex; justify-content: center; gap: 8px; margin-top: 40px; }
+    .page-btn { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-sm); border: 1px solid var(--border); background: white; cursor: pointer; font-size: .9rem; transition: var(--transition); font-family: var(--font-ar); }
+    .page-btn:hover, .page-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+    @media(max-width:768px) { .products-layout { grid-template-columns: 1fr; } .filters-sidebar { display: none; } .products-grid-4 { grid-template-columns: repeat(2,1fr); } }
+  </style>
+</head>
+<body>
+
+<div id="toast-container"></div>
+<div id="cart-overlay" class="cart-overlay"></div>
+<aside id="cart-sidebar">
+  <div class="cart-header"><h3><i class="fas fa-shopping-cart" style="margin-left:8px"></i>السلة (<span class="cart-count">0</span>)</h3><button class="cart-close" id="cart-close"><i class="fas fa-times"></i></button></div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>المجموع</span><span id="cart-total">0 ر.س</span></div>
+    <a href="checkout.html" class="btn btn-primary" style="width:100%;justify-content:center"><i class="fas fa-lock"></i> إتمام الشراء</a>
+  </div>
+</aside>
+<div id="quick-view-modal" style="display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center">
+  <div id="qv-overlay" style="position:absolute;inset:0;background:rgba(0,0,0,0.7)"></div>
+  <div style="position:relative;background:white;border-radius:20px;padding:30px;max-width:800px;width:90%;max-height:90vh;overflow-y:auto;z-index:1">
+    <button onclick="QuickView.close()" style="position:absolute;top:15px;left:15px;background:none;border:none;font-size:1.5rem;cursor:pointer"><i class="fas fa-times"></i></button>
+    <div id="qv-content"></div>
+  </div>
+</div>
+
+<!-- Header (simplified) -->
+<div class="top-bar"><div class="container"><div class="top-bar-left"><span><i class="fas fa-truck"></i> شحن مجاني فوق 300 ر.س</span></div><div class="top-bar-right"><a href="account.html"><i class="fas fa-user"></i> حسابي</a></div></div></div>
+<header class="header">
+  <div class="container">
+    <div class="header-main">
+      <a href="../index.html" class="logo"><div class="logo-icon"><i class="fas fa-bolt"></i></div>LUX<span>STORE</span></a>
+      <div class="search-bar"><form id="search-form"><input type="text" id="search-input" placeholder="ابحث عن منتجك..."><button type="submit"><i class="fas fa-search"></i></button></form></div>
+      <div class="header-actions">
+        <a href="wishlist.html" class="header-btn"><i class="far fa-heart"></i><span>المفضلة</span><span class="badge wishlist-count">0</span></a>
+        <button class="header-btn open-cart"><i class="fas fa-shopping-cart"></i><span>السلة</span><span class="badge cart-count">0</span></button>
+      </div>
+    </div>
+  </div>
+  <nav class="navbar"><div class="container nav-container"><div class="nav-categories"><button class="categories-btn"><i class="fas fa-bars"></i> الأقسام</button></div><ul class="nav-links"><li><a href="../index.html">الرئيسية</a></li><li><a href="deals.html">العروض</a></li><li><a href="new-arrivals.html">وصل حديثاً</a></li><li><a href="brands.html">الماركات</a></li></ul></div></nav>
+</header>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="container">
+    <h1 id="page-title">جميع المنتجات</h1>
+    <div class="breadcrumb">
+      <a href="../index.html">الرئيسية</a>
+      <i class="fas fa-chevron-left" style="font-size:.7rem"></i>
+      <span id="breadcrumb-cat">جميع المنتجات</span>
+    </div>
+  </div>
+</div>
+
+<!-- Products Page -->
+<div class="products-page">
+  <div class="container">
+    <div class="products-layout">
+
+      <!-- Filters Sidebar -->
+      <aside class="filters-sidebar">
+        <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:20px;display:flex;justify-content:space-between">
+          <span><i class="fas fa-filter" style="color:var(--accent);margin-left:8px"></i>الفلاتر</span>
+          <button class="clear-filters" style="width:auto;padding:4px 12px;font-size:.78rem;border-radius:20px">مسح الكل</button>
+        </h3>
+
+        <div class="filter-group">
+          <div class="filter-title">الأقسام <i class="fas fa-chevron-down"></i></div>
+          <div class="filter-option"><input type="checkbox" id="f-all" checked><label for="f-all">الكل</label><span class="count">200</span></div>
+          <div class="filter-option"><input type="checkbox" id="f-elec"><label for="f-elec">إلكترونيات</label><span class="count">85</span></div>
+          <div class="filter-option"><input type="checkbox" id="f-fash"><label for="f-fash">أزياء</label><span class="count">54</span></div>
+          <div class="filter-option"><input type="checkbox" id="f-home"><label for="f-home">المنزل</label><span class="count">38</span></div>
+          <div class="filter-option"><input type="checkbox" id="f-sport"><label for="f-sport">رياضة</label><span class="count">23</span></div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-title">نطاق السعر <i class="fas fa-chevron-down"></i></div>
+          <div class="price-range">
+            <input type="range" class="range-slider" min="0" max="20000" value="10000">
+            <div class="price-inputs">
+              <input type="number" placeholder="من" value="0">
+              <input type="number" placeholder="إلى" value="10000">
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-title">التقييم <i class="fas fa-chevron-down"></i></div>
+          <div class="rating-filter">
+            <div class="rating-option"><input type="radio" name="rating" checked><span class="stars">★★★★★</span><span style="font-size:.82rem;color:var(--gray)">(5)</span></div>
+            <div class="rating-option"><input type="radio" name="rating"><span class="stars">★★★★☆</span><span style="font-size:.82rem;color:var(--gray)">(4+)</span></div>
+            <div class="rating-option"><input type="radio" name="rating"><span class="stars">★★★☆☆</span><span style="font-size:.82rem;color:var(--gray)">(3+)</span></div>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-title">الماركة <i class="fas fa-chevron-down"></i></div>
+          <div class="filter-option"><input type="checkbox"><label>Apple</label><span class="count">12</span></div>
+          <div class="filter-option"><input type="checkbox"><label>Samsung</label><span class="count">18</span></div>
+          <div class="filter-option"><input type="checkbox"><label>Nike</label><span class="count">24</span></div>
+          <div class="filter-option"><input type="checkbox"><label>Sony</label><span class="count">9</span></div>
+          <div class="filter-option"><input type="checkbox"><label>LG</label><span class="count">11</span></div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-title">اللون <i class="fas fa-chevron-down"></i></div>
+          <div class="color-filters">
+            <div class="color-dot active" style="background:#0a0a0a" title="أسود"></div>
+            <div class="color-dot" style="background:#ffffff;border:1px solid #ddd" title="أبيض"></div>
+            <div class="color-dot" style="background:#e74c3c" title="أحمر"></div>
+            <div class="color-dot" style="background:#3498db" title="أزرق"></div>
+            <div class="color-dot" style="background:#27ae60" title="أخضر"></div>
+            <div class="color-dot" style="background:#f39c12" title="برتقالي"></div>
+            <div class="color-dot" style="background:#9b59b6" title="بنفسجي"></div>
+            <div class="color-dot" style="background:#d4af37" title="ذهبي"></div>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-title">العروض <i class="fas fa-chevron-down"></i></div>
+          <div class="filter-option"><input type="checkbox"><label>منتجات مخفضة</label></div>
+          <div class="filter-option"><input type="checkbox"><label>وصل حديثاً</label></div>
+          <div class="filter-option"><input type="checkbox"><label>الأكثر مبيعاً</label></div>
+          <div class="filter-option"><input type="checkbox"><label>الأفضل تقييماً</label></div>
+        </div>
+
+        <button class="apply-filters" onclick="Toast.show('تم تطبيق الفلاتر', 'success')">
+          <i class="fas fa-check"></i> تطبيق الفلاتر
+        </button>
+      </aside>
+
+      <!-- Products Area -->
+      <div class="products-area">
+        <!-- Sort Bar -->
+        <div class="sort-bar">
+          <div class="results-count">عرض <strong id="results-count">20</strong> من <strong>200</strong> منتج</div>
+          <div class="sort-right">
+            <select class="sort-select" id="sort-select">
+              <option>الأكثر صلة</option>
+              <option>الأقل سعراً</option>
+              <option>الأعلى سعراً</option>
+              <option>الأعلى تقييماً</option>
+              <option>الأحدث</option>
+              <option>الأكثر مبيعاً</option>
+            </select>
+            <div class="view-btns">
+              <button class="view-btn active" id="grid-btn" title="عرض شبكي"><i class="fas fa-th"></i></button>
+              <button class="view-btn" id="list-btn" title="عرض قائمة"><i class="fas fa-list"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid-4" id="cat-products-grid"></div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+          <button class="page-btn active">1</button>
+          <button class="page-btn">2</button>
+          <button class="page-btn">3</button>
+          <button class="page-btn">4</button>
+          <button class="page-btn">5</button>
+          <span style="align-self:center;color:var(--gray)">...</span>
+          <button class="page-btn">20</button>
+          <button class="page-btn"><i class="fas fa-chevron-left"></i></button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer"><div class="container"><div class="footer-bottom"><p>© 2024 LUXSTORE. جميع الحقوق محفوظة.</p><div class="payment-icons"><span class="pay-icon">VISA</span><span class="pay-icon">MASTER</span><span class="pay-icon">MADA</span></div></div></div></footer>
+
+<button id="back-to-top"><i class="fas fa-chevron-up"></i></button>
+
+<script src="main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const cat = params.get('cat');
+  const catNames = { electronics: 'الإلكترونيات', fashion: 'الأزياء', home: 'المنزل', sports: 'الرياضة', beauty: 'الجمال', kids: 'الأطفال' };
+  if (cat && catNames[cat]) {
+    document.getElementById('page-title').textContent = catNames[cat];
+    document.getElementById('breadcrumb-cat').textContent = catNames[cat];
+  }
+  const filtered = cat ? PRODUCTS.filter(p => p.category === cat) : PRODUCTS;
+  Products.renderAll(document.getElementById('cat-products-grid'), filtered);
+  document.getElementById('results-count').textContent = filtered.length;
+
+  // View toggle
+  const grid = document.getElementById('cat-products-grid');
+  document.getElementById('grid-btn').addEventListener('click', () => {
+    grid.className = 'products-grid-4';
+    document.getElementById('grid-btn').classList.add('active');
+    document.getElementById('list-btn').classList.remove('active');
+  });
+  document.getElementById('list-btn').addEventListener('click', () => {
+    grid.className = 'products-grid';
+    grid.style.gridTemplateColumns = '1fr 1fr';
+    document.getElementById('list-btn').classList.add('active');
+    document.getElementById('grid-btn').classList.remove('active');
+  });
+
+  // Sort
+  document.getElementById('sort-select').addEventListener('change', function() {
+    let sorted = [...filtered];
+    if (this.value === 'الأقل سعراً') sorted.sort((a,b) => a.price - b.price);
+    else if (this.value === 'الأعلى سعراً') sorted.sort((a,b) => b.price - a.price);
+    else if (this.value === 'الأعلى تقييماً') sorted.sort((a,b) => b.rating - a.rating);
+    Products.renderAll(document.getElementById('cat-products-grid'), sorted);
+  });
+
+  // Pagination
+  document.querySelectorAll('.page-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      if (this.querySelector('i')) return;
+      document.querySelectorAll('.page-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      window.scrollTo({ top: 200, behavior: 'smooth' });
+    });
+  });
+});
+</script>
+</body>
+</html>

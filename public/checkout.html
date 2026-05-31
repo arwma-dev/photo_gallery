@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إتمام الشراء - LUXSTORE</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page-header { background: var(--primary); padding: 30px 0; color: white; text-align: center; }
+    .steps { display: flex; justify-content: center; align-items: center; gap: 0; margin-top: 20px; }
+    .step { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .step-circle { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .9rem; transition: var(--transition); }
+    .step.done .step-circle { background: var(--success); color: white; }
+    .step.active .step-circle { background: var(--accent); color: var(--primary); }
+    .step.pending .step-circle { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.4); }
+    .step-label { font-size: .75rem; color: rgba(255,255,255,0.6); }
+    .step.active .step-label { color: var(--accent); font-weight: 700; }
+    .step-line { width: 80px; height: 2px; background: rgba(255,255,255,0.15); margin-bottom: 16px; }
+    .step-line.done { background: var(--success); }
+    .checkout-page { padding: 40px 0 60px; }
+    .checkout-layout { display: grid; grid-template-columns: 1fr 380px; gap: 30px; align-items: start; }
+    .checkout-form { background: white; border-radius: var(--radius); padding: 30px; }
+    .checkout-form h2 { font-size: 1.2rem; font-weight: 800; margin-bottom: 24px; display: flex; align-items: center; gap: 10px; }
+    .checkout-form h2 i { color: var(--accent); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: .85rem; font-weight: 600; color: var(--primary); }
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 12px 16px; border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+      font-family: var(--font-ar); font-size: .9rem; transition: var(--transition); outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--accent); box-shadow: 0 0 0 3px rgba(232,197,71,0.1);
+    }
+    .payment-methods { display: flex; flex-direction: column; gap: 12px; }
+    .payment-method {
+      display: flex; align-items: center; gap: 14px; padding: 16px 20px;
+      border: 2px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition);
+    }
+    .payment-method.selected { border-color: var(--accent); background: rgba(232,197,71,0.05); }
+    .payment-method input[type="radio"] { accent-color: var(--accent); width: 18px; height: 18px; }
+    .payment-method-info h4 { font-size: .9rem; font-weight: 700; }
+    .payment-method-info p { font-size: .78rem; color: var(--gray); }
+    .pay-badges { display: flex; gap: 6px; margin-right: auto; }
+    .pay-badge { padding: 4px 10px; background: var(--light); border-radius: 4px; font-size: .7rem; font-weight: 700; color: var(--gray); }
+    /* Order Summary */
+    .order-summary { background: white; border-radius: var(--radius); padding: 24px; position: sticky; top: 80px; }
+    .order-summary h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .order-item { display: flex; gap: 14px; margin-bottom: 16px; }
+    .order-item-img { width: 60px; height: 60px; border-radius: 8px; object-fit: cover; background: var(--light); }
+    .order-item-info { flex: 1; }
+    .order-item-name { font-size: .85rem; font-weight: 600; margin-bottom: 2px; }
+    .order-item-qty { font-size: .78rem; color: var(--gray); }
+    .order-item-price { font-weight: 700; font-size: .9rem; }
+    .order-divider { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+    .order-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: .9rem; }
+    .order-row.total { font-size: 1.1rem; font-weight: 800; margin-top: 16px; padding-top: 16px; border-top: 2px solid var(--primary); }
+    .coupon-input { display: flex; gap: 8px; margin-bottom: 16px; }
+    .coupon-input input { flex: 1; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-family: var(--font-ar); font-size: .85rem; }
+    .coupon-input button { padding: 10px 16px; background: var(--primary); color: white; border: none; border-radius: var(--radius-sm); font-family: var(--font-ar); cursor: pointer; }
+    .trust-badges { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+    .trust-badge { display: flex; align-items: center; gap: 6px; font-size: .75rem; color: var(--gray); }
+    .trust-badge i { color: var(--success); }
+    @media(max-width:768px) { .checkout-layout { grid-template-columns: 1fr; } .form-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div id="toast-container"></div>
+
+<!-- Minimal Header -->
+<div style="background:var(--primary);padding:14px 0">
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center">
+    <a href="../index.html" class="logo" style="color:white"><div class="logo-icon"><i class="fas fa-bolt"></i></div>LUX<span style="color:var(--gold)">STORE</span></a>
+    <div style="color:rgba(255,255,255,0.6);font-size:.85rem;display:flex;align-items:center;gap:8px"><i class="fas fa-lock" style="color:var(--accent)"></i>الدفع الآمن والمشفر</div>
+  </div>
+</div>
+
+<!-- Steps -->
+<div class="page-header">
+  <div class="steps">
+    <div class="step done">
+      <div class="step-circle"><i class="fas fa-check"></i></div>
+      <div class="step-label">السلة</div>
+    </div>
+    <div class="step-line done"></div>
+    <div class="step active">
+      <div class="step-circle">2</div>
+      <div class="step-label">تفاصيل الشحن</div>
+    </div>
+    <div class="step-line"></div>
+    <div class="step pending">
+      <div class="step-circle">3</div>
+      <div class="step-label">الدفع</div>
+    </div>
+    <div class="step-line"></div>
+    <div class="step pending">
+      <div class="step-circle">4</div>
+      <div class="step-label">تأكيد الطلب</div>
+    </div>
+  </div>
+</div>
+
+<!-- Checkout Content -->
+<div class="checkout-page">
+  <div class="container">
+    <div class="checkout-layout">
+
+      <!-- Left: Forms -->
+      <div>
+        <!-- Shipping Info -->
+        <div class="checkout-form" style="margin-bottom:20px">
+          <h2><i class="fas fa-map-marker-alt"></i>معلومات الشحن</h2>
+          <div class="form-grid">
+            <div class="form-group"><label>الاسم الأول</label><input type="text" placeholder="أحمد"></div>
+            <div class="form-group"><label>اسم العائلة</label><input type="text" placeholder="السعيد"></div>
+            <div class="form-group full"><label>البريد الإلكتروني</label><input type="email" placeholder="example@email.com"></div>
+            <div class="form-group full"><label>رقم الهاتف</label><input type="tel" placeholder="05xxxxxxxx"></div>
+            <div class="form-group"><label>الدولة</label><select><option>المملكة العربية السعودية</option><option>الإمارات</option><option>الكويت</option><option>قطر</option><option>البحرين</option></select></div>
+            <div class="form-group"><label>المدينة</label><select><option>الرياض</option><option>جدة</option><option>مكة المكرمة</option><option>المدينة المنورة</option><option>الدمام</option></select></div>
+            <div class="form-group"><label>الحي</label><input type="text" placeholder="حي النزهة"></div>
+            <div class="form-group"><label>الرمز البريدي</label><input type="text" placeholder="12345"></div>
+            <div class="form-group full"><label>العنوان التفصيلي</label><textarea rows="2" placeholder="رقم المبنى، اسم الشارع..."></textarea></div>
+          </div>
+        </div>
+
+        <!-- Shipping Method -->
+        <div class="checkout-form" style="margin-bottom:20px">
+          <h2><i class="fas fa-truck"></i>طريقة الشحن</h2>
+          <div class="payment-methods">
+            <label class="payment-method selected">
+              <input type="radio" name="shipping" checked>
+              <div class="payment-method-info"><h4>الشحن العادي (3-5 أيام)</h4><p>مجاني للطلبات فوق 300 ر.س</p></div>
+              <span style="margin-right:auto;font-weight:700;color:var(--success)">مجاني</span>
+            </label>
+            <label class="payment-method">
+              <input type="radio" name="shipping">
+              <div class="payment-method-info"><h4>الشحن السريع (24-48 ساعة)</h4><p>توصيل سريع لباب المنزل</p></div>
+              <span style="margin-right:auto;font-weight:700">29 ر.س</span>
+            </label>
+            <label class="payment-method">
+              <input type="radio" name="shipping">
+              <div class="payment-method-info"><h4>الشحن الفوري (نفس اليوم)</h4><p>متوفر في الرياض وجدة فقط</p></div>
+              <span style="margin-right:auto;font-weight:700">59 ر.س</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Payment -->
+        <div class="checkout-form">
+          <h2><i class="fas fa-credit-card"></i>طريقة الدفع</h2>
+          <div class="payment-methods">
+            <label class="payment-method selected" onclick="this.parentElement.querySelectorAll('.payment-method').forEach(m=>m.classList.remove('selected'));this.classList.add('selected')">
+              <input type="radio" name="payment" checked>
+              <div class="payment-method-info"><h4>بطاقة ائتمانية / مدى</h4><p>Visa, Mastercard, Mada</p></div>
+              <div class="pay-badges"><span class="pay-badge">VISA</span><span class="pay-badge">MASTER</span><span class="pay-badge">MADA</span></div>
+            </label>
+            <label class="payment-method" onclick="this.parentElement.querySelectorAll('.payment-method').forEach(m=>m.classList.remove('selected'));this.classList.add('selected')">
+              <input type="radio" name="payment">
+              <div class="payment-method-info"><h4>Apple Pay</h4><p>الدفع السريع والآمن</p></div>
+              <div class="pay-badges"><span class="pay-badge">APPLE</span></div>
+            </label>
+            <label class="payment-method" onclick="this.parentElement.querySelectorAll('.payment-method').forEach(m=>m.classList.remove('selected'));this.classList.add('selected')">
+              <input type="radio" name="payment">
+              <div class="payment-method-info"><h4>STC Pay</h4><p>ادفع برقم هاتفك</p></div>
+              <div class="pay-badges"><span class="pay-badge">STC</span></div>
+            </label>
+            <label class="payment-method" onclick="this.parentElement.querySelectorAll('.payment-method').forEach(m=>m.classList.remove('selected'));this.classList.add('selected')">
+              <input type="radio" name="payment">
+              <div class="payment-method-info"><h4>الدفع عند الاستلام</h4><p>ادفع نقداً عند تسلم طلبك</p></div>
+            </label>
+            <label class="payment-method" onclick="this.parentElement.querySelectorAll('.payment-method').forEach(m=>m.classList.remove('selected'));this.classList.add('selected')">
+              <input type="radio" name="payment">
+              <div class="payment-method-info"><h4>تقسيط بدون فوائد</h4><p>تابي - تمارا - سهلة</p></div>
+              <div class="pay-badges"><span class="pay-badge">TABBY</span><span class="pay-badge">TAMARA</span></div>
+            </label>
+          </div>
+          <!-- Card details -->
+          <div style="margin-top:20px;padding:20px;background:var(--light);border-radius:var(--radius-sm)">
+            <div class="form-grid">
+              <div class="form-group full"><label>رقم البطاقة</label><input type="text" placeholder="XXXX XXXX XXXX XXXX"></div>
+              <div class="form-group"><label>تاريخ الانتهاء</label><input type="text" placeholder="MM/YY"></div>
+              <div class="form-group"><label>CVV</label><input type="text" placeholder="XXX"></div>
+              <div class="form-group full"><label>اسم صاحب البطاقة</label><input type="text" placeholder="الاسم على البطاقة"></div>
+            </div>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:20px;padding:16px;font-size:1rem" onclick="placeOrder()">
+            <i class="fas fa-lock"></i> تأكيد الطلب ودفع المبلغ
+          </button>
+          <div class="trust-badges">
+            <span class="trust-badge"><i class="fas fa-shield-alt"></i>دفع آمن ومشفر</span>
+            <span class="trust-badge"><i class="fas fa-undo"></i>إرجاع مجاني</span>
+            <span class="trust-badge"><i class="fas fa-headset"></i>دعم 24/7</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Order Summary -->
+      <div class="order-summary">
+        <h3>ملخص طلبك</h3>
+        <div id="checkout-items">
+          <div class="order-item">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=120&q=80" alt="" class="order-item-img" onerror="this.src='https://via.placeholder.com/60'">
+            <div class="order-item-info"><div class="order-item-name">سماعات AirMax Pro</div><div class="order-item-qty">الكمية: 1</div></div>
+            <div class="order-item-price">349 ر.س</div>
+          </div>
+          <div class="order-item">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=120&q=80" alt="" class="order-item-img" onerror="this.src='https://via.placeholder.com/60'">
+            <div class="order-item-info"><div class="order-item-name">ساعة ذكية Series X</div><div class="order-item-qty">الكمية: 1</div></div>
+            <div class="order-item-price">1,299 ر.س</div>
+          </div>
+        </div>
+        <hr class="order-divider">
+        <div class="coupon-input">
+          <input type="text" placeholder="كود الخصم...">
+          <button onclick="Toast.show('تم تطبيق الكوبون! خصم 10%', 'success')">تطبيق</button>
+        </div>
+        <div class="order-row"><span>المجموع الفرعي</span><span>1,648 ر.س</span></div>
+        <div class="order-row"><span>الشحن</span><span style="color:var(--success)">مجاني</span></div>
+        <div class="order-row"><span>ضريبة القيمة المضافة (15%)</span><span>247 ر.س</span></div>
+        <div class="order-row" style="color:var(--success)"><span>خصم الكوبون</span><span>- 0 ر.س</span></div>
+        <div class="order-row total"><span>الإجمالي</span><span>1,895 ر.س</span></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="main.js"></script>
+<script>
+function placeOrder() {
+  Toast.show('⏳ جاري معالجة طلبك...', 'info');
+  setTimeout(() => {
+    window.location.href = 'order-success.html';
+  }, 1500);
+}
+document.querySelectorAll('.payment-method').forEach(m => {
+  m.addEventListener('click', function() {
+    document.querySelectorAll('.payment-method').forEach(x => x.classList.remove('selected'));
+    this.classList.add('selected');
+  });
+});
+</script>
+</body>
+</html>

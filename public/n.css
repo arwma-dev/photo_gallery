@@ -1,0 +1,66 @@
+*{
+padding: 0;
+margin: 0;
+box-sizing: border-box;
+font-family: Arial, sans-serif;
+}
+
+/* Top Bar */
+.top_bar{
+    background-color: black;
+    color:rgb(174, 174, 174);
+    display: flex;
+    justify-content: space-around;
+    padding: 15px;
+    align-items: center;
+    border-radius:4px ;
+}
+.part1,.part2{
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 30px;
+}
+.part1 p,.part2 p{
+    transition: all 0.3s;
+}
+.part1 p:hover,.part2 p:hover{
+color: yellow;
+cursor: pointer;
+}
+.mySelect{
+    background-color: black;
+    color:rgb(174, 174, 174);
+    border: 1px solid black;
+    border-radius: 3px;
+}
+
+.container{
+
+    display: flex;
+    justify-content: space-around;
+    background-color: rgb(201, 217, 227);
+    padding: 20px;
+}
+.icons{
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+.all{
+    padding: 12px 40px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    border: 1px solid black;
+    gap: 5px;
+
+}
+.select{
+    border-radius: 6px;
+    padding: 10px;
+}
+input{
+    border-radius: 8px;
+    padding: 9px;
+}

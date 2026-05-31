@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر السلطان | أكبر متجر إلكتروني في الشرق الأوسط</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <!-- SweetAlert -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        * {
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --primary: #2874f0;
+            --secondary: #fb641b;
+            --success: #388e3c;
+            --danger: #ff6161;
+            --dark: #172337;
+            --light: #f5f5f5;
+            --gold: #ffd700;
+        }
+        body {
+            background: #f1f3f6;
+        }
+        /* نافبار رئيسي */
+        .navbar-main {
+            background: var(--dark);
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--gold);
+            text-decoration: none;
+        }
+        .search-box {
+            border-radius: 8px;
+            border: none;
+            padding: 10px 20px;
+            width: 100%;
+            max-width: 400px;
+        }
+        .nav-icon {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 12px;
+            transition: 0.2s;
+        }
+        .nav-icon:hover { color: var(--gold); }
+        .nav-icon i { font-size: 20px; margin-bottom: 4px; }
+        /* بطاقات المنتجات */
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            cursor: pointer;
+            position: relative;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        .product-img {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+        }
+        .product-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin: 10px 0 5px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .price {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 18px;
+        }
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 13px;
+            margin-right: 8px;
+        }
+        .discount {
+            color: var(--success);
+            font-size: 13px;
+        }
+        .rating {
+            background: var(--success);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+            display: inline-block;
+        }
+        /* السلة الجانبية */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 450px;
+            height: 100%;
+            background: white;
+            z-index: 1100;
+            transition: 0.4s;
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: -5px 0 25px rgba(0,0,0,0.2);
+        }
+        .cart-sidebar.open { right: 0; }
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1050;
+            display: none;
+        }
+        .cart-overlay.show { display: block; }
+        /* الصفحات */
+        .page {
+            display: none;
+            min-height: 80vh;
+            padding: 30px 0;
+        }
+        .page.active { display: block; }
+        /* تتبع الطلب */
+        .track-step {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .step-dot {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        .step-dot.active { background: var(--primary); color: white; }
+        /* فوتر */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+        @media (max-width: 768px) {
+            .cart-sidebar { width: 100%; right: -100%; }
+            .search-box { max-width: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== NAVBAR رئيسي ==================== -->
+<nav class="navbar-main">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <a href="#" class="logo" data-page="home"><i class="fas fa-crown"></i> متجر السلطان</a>
+            <div class="flex-grow-1 mx-3">
+                <input type="text" id="globalSearch" class="search-box" placeholder="🔍 ابحث عن منتج... (موبايل، لاب توب، ملابس)">
+            </div>
+            <div class="d-flex gap-3">
+                <a href="#" class="nav-icon" data-page="products"><i class="fas fa-store"></i><span>المنتجات</span></a>
+                <a href="#" class="nav-icon position-relative" id="cartIconBtn"><i class="fas fa-shopping-cart"></i><span>السلة</span><span id="cartCountBadge" class="position-absolute top-0 start-100 translate-middle badge bg-danger rounded-pill" style="font-size: 10px;">0</span></a>
+                <a href="#" class="nav-icon" data-page="account"><i class="fas fa-user"></i><span>حسابي</span></a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ==================== الصفحة الرئيسية ==================== -->
+<div id="homePage" class="page active">
+    <!-- سلايدر -->
+    <div class="swiper heroSwiper mb-4">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&h=350&fit=crop" class="w-100" style="height:350px; object-fit:cover;"></div>
+            <div class="swiper-slide"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200&h=350&fit=crop" class="w-100" style="height:350px; object-fit:cover;"></div>
+            <div class="swiper-slide"><img src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=1200&h=350&fit=crop" class="w-100" style="height:350px; object-fit:cover;"></div>
+        </div>
+        <div class="swiper-pagination"></div>
+    </div>
+
+    <div class="container">
+        <h2 class="mb-4">🔥 الأكثر مبيعاً</h2>
+        <div class="row g-4" id="featuredProducts"></div>
+        
+        <h2 class="mb-4 mt-5">📱 أحدث المنتجات</h2>
+        <div class="row g-4" id="latestProducts"></div>
+    </div>
+</div>
+
+<!-- ==================== صفحة المنتجات ==================== -->
+<div id="productsPage" class="page">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card p-3">
+                    <h5>التصنيفات</h5>
+                    <div id="categoriesList"></div>
+                    <hr>
+                    <h5>فلتر السعر</h5>
+                    <input type="range" id="priceRange" min="0" max="50000" step="500" class="form-range">
+                    <span id="priceValue">0 - 50000 ج.م</span>
+                </div>
+            </div>
+            <div class="col-md-9">
+                <div class="d-flex justify-content-between mb-3">
+                    <h3>جميع المنتجات</h3>
+                    <select id="sortProducts" class="form-select w-auto">
+                        <option value="default">ترتيب حسب</option>
+                        <option value="price_asc">السعر: من الأقل للأعلى</option>
+                        <option value="price_desc">السعر: من الأعلى للأقل</option>
+                        <option value="rating">الأعلى تقييماً</option>
+                    </select>
+                </div>
+                <div class="row g-4" id="allProductsGrid"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== صفحة حسابي ==================== -->
+<div id="accountPage" class="page">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card p-3 text-center">
+                    <i class="fas fa-user-circle fa-4x mb-2"></i>
+                    <h4 id="accountName">زائر</h4>
+                    <p id="accountEmail"></p>
+                    <button class="btn btn-primary" id="loginRegisterBtn">تسجيل الدخول / إنشاء حساب</button>
+                    <button class="btn btn-danger mt-2" id="logoutBtn" style="display:none;">تسجيل خروج</button>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <ul class="nav nav-tabs" id="accountTabs">
+                    <li class="nav-item"><button class="nav-link active" data-tab="orders">طلباتي</button></li>
+                    <li class="nav-item"><button class="nav-link" data-tab="wishlist">المفضلة ❤️</button></li>
+                    <li class="nav-item"><button class="nav-link" data-tab="points">نقاط الولاء 🎁</button></li>
+                </ul>
+                <div class="mt-3">
+                    <div id="ordersTab" class="tab-content-active"></div>
+                    <div id="wishlistTab" style="display:none;"></div>
+                    <div id="pointsTab" style="display:none;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== سلة التسوق الجانبية ==================== -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="d-flex justify-content-between mb-4">
+        <h4><i class="fas fa-shopping-bag"></i> سلة التسوق</h4>
+        <button class="btn-close" id="closeCartBtn"></button>
+    </div>
+    <div id="cartItemsList"></div>
+    <div class="mt-3 p-3 bg-light rounded">
+        <div class="mb-2"><strong>كود الخصم:</strong> <input type="text" id="couponInput" class="form-control mb-2" placeholder="SALE10"><button id="applyCoupon" class="btn btn-sm btn-secondary w-100">تطبيق الخصم</button></div>
+        <hr>
+        <div class="d-flex justify-content-between"><span>المجموع:</span><span id="cartSubtotal">0</span> ج.م</div>
+        <div class="d-flex justify-content-between"><span>الخصم:</span><span id="cartDiscount">0</span> ج.م</div>
+        <div class="d-flex justify-content-between fw-bold fs-5"><span>الإجمالي:</span><span id="cartTotal">0</span> ج.م</div>
+        <button class="btn btn-success w-100 mt-3" id="checkoutBtn"><i class="fas fa-credit-card"></i> إتمام الشراء</button>
+        <button class="btn btn-outline-danger w-100 mt-2" id="clearCartBtn">إفراغ السلة</button>
+    </div>
+</div>
+
+<!-- ==================== مودال تتبع الطلب ==================== -->
+<div class="modal fade" id="trackModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header"><h5>تتبع طلبك</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body" id="trackSteps"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== مودال تسجيل الدخول ==================== -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header"><h5>تسجيل الدخول أو إنشاء حساب</h5></div>
+            <div class="modal-body">
+                <input type="text" id="loginName" class="form-control mb-2" placeholder="اسم المستخدم">
+                <input type="email" id="loginEmail" class="form-control mb-2" placeholder="البريد الإلكتروني">
+                <input type="password" id="loginPassword" class="form-control mb-2" placeholder="كلمة المرور">
+                <button class="btn btn-primary w-100" id="doLogin">دخول</button>
+                <button class="btn btn-link w-100" id="showRegister">ليس لديك حساب؟ سجل الآن</button>
+                <div id="registerDiv" style="display:none; margin-top:10px;">
+                    <input type="text" id="regName" class="form-control mb-2" placeholder="الاسم الكامل">
+                    <input type="email" id="regEmail" class="form-control mb-2" placeholder="البريد">
+                    <input type="password" id="regPass" class="form-control mb-2" placeholder="كلمة المرور">
+                    <button class="btn btn-success w-100" id="doRegister">إنشاء حساب</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== الفوتر ==================== -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4"><h5>متجر السلطان</h5><p>أكبر متجر إلكتروني في الشرق الأوسط، نوفر أفضل المنتجات بأفضل الأسعار.</p></div>
+            <div class="col-md-4"><h5>روابط سريعة</h5><ul class="list-unstyled"><li><a href="#" class="text-white text-decoration-none" data-page="home">الرئيسية</a></li><li><a href="#" class="text-white text-decoration-none" data-page="products">المنتجات</a></li></ul></div>
+            <div class="col-md-4"><h5>تواصل معنا</h5><p><i class="fas fa-phone"></i> 01234567890<br><i class="fab fa-whatsapp"></i> 01012345678</p></div>
+        </div>
+        <hr><div class="text-center">© 2025 متجر السلطان - جميع الحقوق محفوظة</div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+    AOS.init();
+    new Swiper('.heroSwiper', { autoplay: { delay: 3000 }, pagination: { el: '.swiper-pagination' } });
+
+    // ======================= البيانات الضخمة (50+ منتج) =======================
+    const products = [
+        { id: 1, name: "iPhone 15 Pro Max", category: "electronics", price: 45000, oldPrice: 52000, rating: 4.9, image: "https://images.unsplash.com/photo-1695048133142-1a20484b2569?w=300&h=200&fit=crop", description: "أحدث هاتف من أبل، شاشة 6.7 بوصة", stock: 10 },
+        { id: 2, name: "Samsung Galaxy S24 Ultra", category: "electronics", price: 42000, oldPrice: 49000, rating: 4.8, image: "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=300&h=200&fit=crop", description: "هاتف سامسونج الرائد", stock: 15 },
+        { id: 3, name: "MacBook Pro M3", category: "electronics", price: 65000, oldPrice: 72000, rating: 4.9, image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=300&h=200&fit=crop", description: "لاب توب أبل بشاشة 14 بوصة", stock: 5 },
+        { id: 4, name: "iPad Pro 12.9", category: "electronics", price: 38000, oldPrice: 42000, rating: 4.7, image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=300&h=200&fit=crop", description: "جهاز لوحي بشاشة XDR", stock: 8 },
+        { id: 5, name: "Sony WH-1000XM5", category: "electronics", price: 4500, oldPrice: 5500, rating: 4.8, image: "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=300&h=200&fit=crop", description: "سماعة لاسلكية مانعة للضوضاء", stock: 20 },
+        { id: 6, name: "Apple Watch Ultra", category: "electronics", price: 4200, oldPrice: 5000, rating: 4.7, image: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=300&h=200&fit=crop", description: "ساعة ذكية للرياضة", stock: 12 },
+        { id: 7, name: "قميص رجالي قطني", category: "clothing", price: 350, oldPrice: 500, rating: 4.5, image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=300&h=200&fit=crop", description: "قميص قطني مريح", stock: 50 },
+        { id: 8, name: "فستان سهرة طويل", category: "clothing", price: 1200, oldPrice: 1800, rating: 4.8, image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=300&h=200&fit=crop", description: "فستان أنيق للمناسبات", stock: 15 },
+        { id: 9, name: "حذاء رياضي", category: "clothing", price: 800, oldPrice: 1200, rating: 4.6, image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&h=200&fit=crop", description: "حذاء جري مريح", stock: 40 },
+        { id: 10, name: "غسالة أوتوماتيك", category: "home", price: 8500, oldPrice: 10000, rating: 4.6, image: "https://images.unsplash.com/photo-1626806787461-102c1a3530f9?w=300&h=200&fit=crop", description: "غسالة 10 كجم", stock: 8 },
+        { id: 11, name: "ثلاجة 14 قدم", category: "home", price: 12000, oldPrice: 14000, rating: 4.7, image: "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=300&h=200&fit=crop", description: "ثلاجة بابين", stock: 6 },
+        { id: 12, name: "ميكروويف", category: "home", price: 3500, oldPrice: 4200, rating: 4.5, image: "https://images.unsplash.com/photo-1574267432553-4b4628081c31?w=300&h=200&fit=crop", description: "ميكروويف 30 لتر", stock: 18 },
+        { id: 13, name: "عطر رجالي Oud", category: "perfumes", price: 450, oldPrice: 600, rating: 4.9, image: "https://images.unsplash.com/photo-1594035910386-f5f2c4c5f6f9?w=300&h=200&fit=crop", description: "عطر خشبي شرقي", stock: 30 },
+        { id: 14, name: "عطر نسائي Roses", category: "perfumes", price: 400, oldPrice: 550, rating: 4.8, image: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=300&h=200&fit=crop", description: "عطر زهري", stock: 25 },
+        { id: 15, name: "ساعة رجالية", category: "clothing", price: 950, oldPrice: 1500, rating: 4.5, image: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=300&h=200&fit=crop", description: "ساعة يد أنيقة", stock: 22 }
+    ];
+
+    // بيانات المستخدم والسلة
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+    let loggedInUser = JSON.parse(localStorage.getItem("ecommerce_user"));
+    let userOrders = JSON.parse(localStorage.getItem("userOrders")) || [];
+    let userPoints = parseInt(localStorage.getItem("userPoints")) || 0;
+    let couponApplied = false;
+
+    // ======================= دوال عرض المنتجات =======================
+    function renderProductCard(p, isWishlist = false) {
+        return `
+            <div class="col-md-6 col-lg-3" data-aos="fade-up">
+                <div class="product-card h-100" onclick="showProductDetail(${p.id})">
+                    <img src="${p.image}" class="product-img">
+                    <div class="p-3">
+                        <div class="product-title">${p.name}</div>
+                        <div><span class="rating">⭐ ${p.rating}</span></div>
+                        <div><span class="price">${p.price.toLocaleString()} ج.م</span>${p.oldPrice ? `<span class="old-price">${p.oldPrice.toLocaleString()}</span>` : ''}</div>
+                        ${p.oldPrice ? `<div class="discount">وفر ${Math.round((1-p.price/p.oldPrice)*100)}%</div>` : ''}
+                        <div class="d-flex gap-2 mt-2">
+                            <button class="btn btn-primary btn-sm w-100" onclick="event.stopPropagation(); addToCart(${p.id})"><i class="fas fa-cart-plus"></i> شراء</button>
+                            <button class="btn btn-sm ${wishlist.includes(p.id) ? 'btn-danger' : 'btn-outline-danger'}" onclick="event.stopPropagation(); toggleWishlist(${p.id})"><i class="fas fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderFeatured() {
+        let featured = products.slice(0, 4);
+        document.getElementById("featuredProducts").innerHTML = featured.map(p => renderProductCard(p)).join('');
+    }
+
+    function renderLatest() {
+        let latest = products.slice(-4);
+        document.getElementById("latestProducts").innerHTML = latest.map(p => renderProductCard(p)).join('');
+    }
+
+    function renderAllProducts(filterCat = "all", maxPrice = 50000, sort = "default") {
+        let filtered = products.filter(p => (filterCat === "all" || p.category === filterCat) && p.price <= maxPrice);
+        if(sort === "price_asc") filtered.sort((a,b) => a.price - b.price);
+        else if(sort === "price_desc") filtered.sort((a,b) => b.price - a.price);
+        else if(sort === "rating") filtered.sort((a,b) => b.rating - a.rating);
+        document.getElementById("allProductsGrid").innerHTML = filtered.length ? filtered.map(p => renderProductCard(p)).join('') : "<div class='col-12'><h4 class='text-center'>لا توجد منتجات</h4></div>";
+    }
+
+    window.showProductDetail = function(id) {
+        let p = products.find(p => p.id === id);
+        Swal.fire({
+            title: p.name,
+            html: `<div class="row"><div class="col-md-6"><img src="${p.image}" class="w-100 rounded"></div><div class="col-md-6"><h3>${p.price} ج.م</h3><p>${p.description}</p><div>⭐ ${p.rating}/5</div><div class="mt-3">الكمية: <input id="detailQty" type="number" value="1" min="1" class="form-control w-50"></div><button class="btn btn-primary mt-3" onclick="addToCart(${p.id}, parseInt(document.getElementById('detailQty').value)); Swal.close();">أضف إلى السلة</button></div></div>`,
+            showConfirmButton: false, width: "800px"
+        });
+    };
+
+    // ======================= سلة التسوق =======================
+    window.addToCart = function(id, qty = 1) {
+        let product = products.find(p => p.id === id);
+        let existing = cart.find(i => i.id === id);
+        if(existing) existing.quantity += qty;
+        else cart.push({ ...product, quantity: qty });
+        updateCartUI();
+        Swal.fire({ title: "تم!", text: `تم إضافة ${product.name} إلى السلة`, icon: "success", timer: 1000, showConfirmButton: false });
+        if(loggedInUser) { userPoints += 1; localStorage.setItem("userPoints", userPoints); }
+    };
+
+    function updateCartUI() {
+        let cartDiv = document.getElementById("cartItemsList");
+        let subtotal = 0, totalItems = 0;
+        if(cart.length === 0) cartDiv.innerHTML = "<p class='text-muted'>السلة فارغة</p>";
+        else {
+            cartDiv.innerHTML = cart.map(item => {
+                subtotal += item.price * item.quantity;
+                totalItems += item.quantity;
+                return `<div class="d-flex justify-content-between border-bottom pb-2 mb-2"><div><img src="${item.image}" width="50" class="rounded me-2">${item.name} x${item.quantity}</div><div>${(item.price * item.quantity).toLocaleString()} ج.م <button class="btn btn-sm btn-danger" onclick="removeFromCart(${item.id})"><i class="fas fa-trash"></i></button></div></div>`;
+            }).join('');
+        }
+        document.getElementById("cartCountBadge").innerText = totalItems;
+        document.getElementById("cartSubtotal").innerText = subtotal.toLocaleString();
+        let discount = couponApplied ? subtotal * 0.1 : 0;
+        document.getElementById("cartDiscount").innerText = discount.toLocaleString();
+        document.getElementById("cartTotal").innerText = (subtotal - discount).toLocaleString();
+        localStorage.setItem("cart", JSON.stringify(cart));
+    }
+
+    window.removeFromCart = function(id) { cart = cart.filter(i => i.id !== id); updateCartUI(); };
+
+    window.toggleWishlist = function(id) {
+        if(wishlist.includes(id)) wishlist = wishlist.filter(i => i !== id);
+        else wishlist.push(id);
+        localStorage.setItem("wishlist", JSON.stringify(wishlist));
+        renderAllProducts();
+        renderFeatured();
+        renderLatest();
+        if(document.getElementById("wishlistTab")) loadWishlistTab();
+        Swal.fire({ title: wishlist.includes(id) ? "❤️ أضيف إلى المفضلة" : "🗑️ تم الإزالة", timer: 800, showConfirmButton: false });
+    };
+
+    // ======================= إتمام الشراء =======================
+    document.getElementById("applyCoupon").onclick = () => {
+        let code = document.getElementById("couponInput").value;
+        if(code === "SALE10") { couponApplied = true; updateCartUI(); Swal.fire("تم", "خصم 10% مفعل", "success"); }
+        else Swal.fire("خطأ", "كود غير صالح", "error");
+    };
+    document.getElementById("clearCartBtn").onclick = () => { cart = []; updateCartUI(); Swal.fire("تم", "تم إفراغ السلة", "success"); };
+    document.getElementById("checkoutBtn").onclick = () => {
+        if(cart.length === 0) return Swal.fire("السلة فارغة", "أضف منتجات أولاً", "error");
+        if(!loggedInUser) return Swal.fire("تسجيل دخول", "يجب تسجيل الدخول أولاً", "info").then(() => new bootstrap.Modal(document.getElementById("loginModal")).show());
+        Swal.fire({ title: "اختر طريقة الدفع", input: "select", inputOptions: { visa: "فيزا / ماستركارد", cash: "كاش عند الاستلام", points: `نقاط الولاء (${userPoints} نقطة)` }, showCancelButton: true }).then(res => {
+            if(res.value === "points" && userPoints >= 50) { userPoints -= 50; localStorage.setItem("userPoints", userPoints); completeOrder(); }
+            else if(res.value) completeOrder();
+        });
+    };
+
+    function completeOrder() {
+        let total = parseInt(document.getElementById("cartTotal").innerText.replace(/,/g, ''));
+        let order = { id: Date.now(), date: new Date().toLocaleString(), items: [...cart], total, status: "جاري التجهيز" };
+        userOrders.push(order);
+        localStorage.setItem("userOrders", JSON.stringify(userOrders));
+        cart = []; updateCartUI();
+        Swal.fire({ title: "تم استلام طلبك!", html: `رقم الطلب: #${order.id}<br>المبلغ: ${total} ج.م`, icon: "success" });
+        startTracking(order.id);
+        if(loggedInUser) { userPoints += Math.floor(total/10); localStorage.setItem("userPoints", userPoints); }
+    }
+
+    function startTracking(orderId) {
+        let steps = ["تم الاستلام", "جاري التجهيز", "في الطريق", "تم التسليم"];
+        let stepsDiv = document.getElementById("trackSteps");
+        stepsDiv.innerHTML = steps.map((s,i) => `<div class="track-step"><div class="step-dot ${i===0?'active':''}">${i+1}</div><div>${s}</div></div>`).join('');
+        new bootstrap.Modal(document.getElementById("trackModal")).show();
+        let index=0; setInterval(()=>{ if(index<steps.length-1){ index++; stepsDiv.children[index].querySelector('.step-dot').classList.add('active'); } }, 5000);
+    }
+
+    // ======================= حساب المستخدم =======================
+    function loadAccountData() {
+        if(loggedInUser) {
+            document.getElementById("accountName").innerText = loggedInUser.name;
+            document.getElementById("accountEmail").innerText = loggedInUser.email;
+            document.getElementById("loginRegisterBtn").style.display = "none";
+            document.getElementById("logoutBtn").style.display = "block";
+        } else {
+            document.getElementById("accountName").innerText = "زائر";
+            document.getElementById("loginRegisterBtn").style.display = "block";
+            document.getElementById("logoutBtn").style.display = "none";
+        }
+        loadOrdersTab();
+        loadWishlistTab();
+        document.getElementById("pointsTab").innerHTML = `<div class="alert alert-info">لديك ${userPoints} نقطة. كل 50 نقطة = خصم 50 ج.م على طلبك القادم!</div>`;
+    }
+
+    function loadOrdersTab() {
+        document.getElementById("ordersTab").innerHTML = userOrders.length ? userOrders.map(o => `<div class="border p-2 mb-2 rounded">طلب #${o.id} - ${o.date} - ${o.total} ج.م - الحالة: ${o.status}</div>`).join('') : "<p class='text-muted'>لا توجد طلبات سابقة</p>";
+    }
+
+    function loadWishlistTab() {
+        let wishProducts = products.filter(p => wishlist.includes(p.id));
+        document.getElementById("wishlistTab").innerHTML = wishProducts.length ? wishProducts.map(p => `<div class="d-flex justify-content-between border p-2 mb-2 rounded align-items-center"><div><img src="${p.image}" width="50" class="rounded me-2">${p.name} - ${p.price} ج.م</div><button class="btn btn-danger btn-sm" onclick="toggleWishlist(${p.id}); loadWishlistTab();">إزالة</button></div>`).join('') : "<p class='text-muted'>لا توجد منتجات في المفضلة</p>";
+    }
+
+    // ======================= التنقل بين الصفحات =======================
+    document.querySelectorAll("[data-page]").forEach(link => {
+        link.addEventListener("click", (e) => {
+            e.preventDefault();
+            let page = link.getAttribute("data-page");
+            document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+            document.getElementById(`${page}Page`).classList.add("active");
+            if(page === "products") renderAllProducts();
+            if(page === "account") loadAccountData();
+            window.scrollTo(0,0);
+        });
+    });
+
+    // ======================= أحداث الفلتر والبحث =======================
+    document.getElementById("globalSearch").addEventListener("input", (e) => {
+        let term = e.target.value.toLowerCase();
+        let filtered = products.filter(p => p.name.toLowerCase().includes(term));
+        document.getElementById("allProductsGrid").innerHTML = filtered.map(p => renderProductCard(p)).join('');
+    });
+    document.getElementById("priceRange").addEventListener("input", (e) => {
+        let val = e.target.value;
+        document.getElementById("priceValue").innerText = `0 - ${val} ج.م`;
+        renderAllProducts(document.getElementById("categorySelect")?.value || "all", val, document.getElementById("sortProducts").value);
+    });
+    document.getElementById("sortProducts").addEventListener("change", () => renderAllProducts());
+
+    // التصنيفات
+    let categories = [...new Set(products.map(p => p.category))];
+    document.getElementById("categoriesList").innerHTML = `<div class="form-check"><input class="form-check-input" type="radio" name="category" value="all" checked> <label>الكل</label></div>` + categories.map(cat => `<div class="form-check"><input class="form-check-input" type="radio" name="category" value="${cat}"> <label>${cat === "electronics" ? "إلكترونيات" : cat === "clothing" ? "ملابس" : cat === "home" ? "أجهزة منزلية" : "عطور"}</label></div>`).join('');
+    document.querySelectorAll("[name=category]").forEach(radio => radio.addEventListener("change", (e) => renderAllProducts(e.target.value)));
+
+    // ======================= أحداث السلة =======================
+    document.getElementById("cartIconBtn").addEventListener("click", (e) => { e.preventDefault(); document.getElementById("cartSidebar").classList.add("open"); document.getElementById("cartOverlay").classList.add("show"); });
+    document.getElementById("closeCartBtn").onclick = () => { document.getElementById("cartSidebar").classList.remove("open"); document.getElementById("cartOverlay").classList.remove("show"); };
+    document.getElementById("cartOverlay").onclick = () => { document.getElementById("cartSidebar").classList.remove("open"); document.getElementById("cartOverlay").classList.remove("show"); };
+
+    // ======================= تسجيل الدخول =======================
+    document.getElementById("loginRegisterBtn").onclick = () => new bootstrap.Modal(document.getElementById("loginModal")).show();
+    document.getElementById("showRegister").onclick = () => document.getElementById("registerDiv").style.display = "block";
+    document.getElementById("doLogin").onclick = () => {
+        let name = document.getElementById("loginName").value;
+        let email = document.getElementById("loginEmail").value;
+        if(name) { loggedInUser = { name, email }; localStorage.setItem("ecommerce_user", JSON.stringify(loggedInUser)); location.reload(); }
+    };
+    document.getElementById("doRegister").onclick = () => {
+        let name = document.getElementById("regName").value;
+        let email = document.getElementById("regEmail").value;
+        if(name) { loggedInUser = { name, email }; localStorage.setItem("ecommerce_user", JSON.stringify(loggedInUser)); location.reload(); }
+    };
+    document.getElementById("logoutBtn").onclick = () => { localStorage.removeItem("ecommerce_user"); location.reload(); };
+
+    // ======================= التبويبات في حسابي =======================
+    document.querySelectorAll("[data-tab]").forEach(btn => {
+        btn.addEventListener("click", () => {
+            let tab = btn.getAttribute("data-tab");
+            document.querySelectorAll("#accountPage .tab-content-active, #ordersTab, #wishlistTab, #pointsTab").forEach(t => t.style.display = "none");
+            document.getElementById(`${tab}Tab`).style.display = "block";
+        });
+    });
+
+    // التشغيل الأولي
+    renderFeatured();
+    renderLatest();
+    renderAllProducts();
+    updateCartUI();
+    if(loggedInUser) loadAccountData();
+</script>
+</body>
+</html>
+
